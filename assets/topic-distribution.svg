@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430">
+<defs><style>
+.bg { fill: #0d1117; rx: 14; }
+.panel { fill: #161b22; stroke: #30363d; stroke-width: 1; rx: 10; }
+.title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+.subtitle { font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+.sec { font: 600 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6edf3; }
+.lbl { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+.val { font: 600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6edf3; }
+.val-m { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+.grid { stroke: #21262d; stroke-width: 1; }
+</style></defs>
+<rect class="bg" x="0" y="0" width="980" height="430"/>
+<text class="title" x="28" y="38">Agentic &amp; Frontier RecSys 2026 — Topic Distribution (T1–T7)</text>
+<text class="subtitle" x="28" y="58">Left: Core-Agent (2026 Six Conferences Accepted vs. Deduped arXiv 2026)  |  Right: 2026 Six Conferences Adjacent-Rec (GenRec / RL / Causal / Memory)</text>
+<rect class="panel" x="20" y="74" width="540" height="334"/>
+<rect class="panel" x="576" y="74" width="384" height="334"/>
+<text class="sec" x="36" y="100">Core-Agent Papers by Topic</text>
+<rect x="275" y="89" width="12" height="12" rx="3" fill="#38BDF8"/>
+<text class="val-m" x="292" y="99">2026 6-Conf (63)</text>
+<rect x="415" y="89" width="12" height="12" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="432" y="99">arXiv 2026 (135)</text>
+<text class="sec" x="592" y="100">2026 6-Conf Adjacent-Rec (305)</text>
+<line class="grid" x1="36" y1="152" x2="544" y2="152"/>
+<line class="grid" x1="592" y1="152" x2="944" y2="152"/>
+<circle cx="44" cy="135" r="5" fill="#6366F1"/>
+<text class="lbl" x="56" y="139">T1 Memory</text>
+<rect x="185" y="123" width="25" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="216" y="132">4</text>
+<rect x="185" y="136" width="118" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="309" y="145">19</text>
+<text class="lbl" x="594" y="139">T1</text>
+<rect x="640" y="126" width="27" height="18" rx="4" fill="#6366F1" fill-opacity="0.85"/>
+<text class="val" x="674" y="139">14</text>
+<line class="grid" x1="36" y1="192" x2="544" y2="192"/>
+<line class="grid" x1="592" y1="192" x2="944" y2="192"/>
+<circle cx="44" cy="175" r="5" fill="#0EA5E9"/>
+<text class="lbl" x="56" y="179">T2 Plan/Tools/Conv</text>
+<rect x="185" y="163" width="174" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="365" y="172">28</text>
+<rect x="185" y="176" width="310" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="501" y="185">50</text>
+<text class="lbl" x="594" y="179">T2</text>
+<rect x="640" y="166" width="6" height="18" rx="4" fill="#0EA5E9" fill-opacity="0.85"/>
+<text class="val" x="653" y="179">3</text>
+<line class="grid" x1="36" y1="232" x2="544" y2="232"/>
+<line class="grid" x1="592" y1="232" x2="944" y2="232"/>
+<circle cx="44" cy="215" r="5" fill="#10B981"/>
+<text class="lbl" x="56" y="219">T3 GenRec/SID</text>
+<rect x="185" y="203" width="12" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="203" y="212">2</text>
+<rect x="185" y="216" width="31" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="222" y="225">5</text>
+<text class="lbl" x="594" y="219">T3</text>
+<rect x="640" y="206" width="270" height="18" rx="4" fill="#10B981" fill-opacity="0.85"/>
+<text class="val" x="917" y="219">140</text>
+<line class="grid" x1="36" y1="272" x2="544" y2="272"/>
+<line class="grid" x1="592" y1="272" x2="944" y2="272"/>
+<circle cx="44" cy="255" r="5" fill="#F59E0B"/>
+<text class="lbl" x="56" y="259">T4 RL/Credit</text>
+<rect x="185" y="243" width="12" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="203" y="252">2</text>
+<rect x="185" y="256" width="37" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="228" y="265">6</text>
+<text class="lbl" x="594" y="259">T4</text>
+<rect x="640" y="246" width="122" height="18" rx="4" fill="#F59E0B" fill-opacity="0.85"/>
+<text class="val" x="769" y="259">63</text>
+<line class="grid" x1="36" y1="312" x2="544" y2="312"/>
+<line class="grid" x1="592" y1="312" x2="944" y2="312"/>
+<circle cx="44" cy="295" r="5" fill="#EC4899"/>
+<text class="lbl" x="56" y="299">T5 Causal/Debias</text>
+<rect x="185" y="283" width="6" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="197" y="292">1</text>
+<rect x="185" y="296" width="6" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="197" y="305">1</text>
+<text class="lbl" x="594" y="299">T5</text>
+<rect x="640" y="286" width="108" height="18" rx="4" fill="#EC4899" fill-opacity="0.85"/>
+<text class="val" x="755" y="299">56</text>
+<line class="grid" x1="36" y1="352" x2="544" y2="352"/>
+<line class="grid" x1="592" y1="352" x2="944" y2="352"/>
+<circle cx="44" cy="335" r="5" fill="#8B5CF6"/>
+<text class="lbl" x="56" y="339">T6 Sim/Bench</text>
+<rect x="185" y="323" width="87" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="278" y="332">14</text>
+<rect x="185" y="336" width="143" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="334" y="345">23</text>
+<text class="lbl" x="594" y="339">T6</text>
+<rect x="640" y="326" width="35" height="18" rx="4" fill="#8B5CF6" fill-opacity="0.85"/>
+<text class="val" x="682" y="339">18</text>
+<line class="grid" x1="36" y1="392" x2="544" y2="392"/>
+<line class="grid" x1="592" y1="392" x2="944" y2="392"/>
+<circle cx="44" cy="375" r="5" fill="#EF4444"/>
+<text class="lbl" x="56" y="379">T7 Evolve/Safe</text>
+<rect x="185" y="363" width="74" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="265" y="372">12</text>
+<rect x="185" y="376" width="192" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="383" y="385">31</text>
+<text class="lbl" x="594" y="379">T7</text>
+<rect x="640" y="366" width="21" height="18" rx="4" fill="#EF4444" fill-opacity="0.85"/>
+<text class="val" x="668" y="379">11</text>
+</svg>

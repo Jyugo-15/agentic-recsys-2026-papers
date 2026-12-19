@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp
+raw_*.json
+iclr202*.json
+nips202*.json
