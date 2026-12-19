@@ -17,54 +17,54 @@
 <rect class="panel" x="576" y="74" width="384" height="334"/>
 <text class="sec" x="36" y="100">Core-Agent Papers by Topic</text>
 <rect x="275" y="89" width="12" height="12" rx="3" fill="#38BDF8"/>
-<text class="val-m" x="292" y="99">2026 6-Conf (63)</text>
+<text class="val-m" x="292" y="99">2026 6-Conf (50)</text>
 <rect x="415" y="89" width="12" height="12" rx="3" fill="#A78BFA"/>
-<text class="val-m" x="432" y="99">arXiv 2026 (135)</text>
-<text class="sec" x="592" y="100">2026 6-Conf Adjacent-Rec (305)</text>
+<text class="val-m" x="432" y="99">arXiv 2026 (120)</text>
+<text class="sec" x="592" y="100">2026 6-Conf Adjacent-Rec (318)</text>
 <line class="grid" x1="36" y1="152" x2="544" y2="152"/>
 <line class="grid" x1="592" y1="152" x2="944" y2="152"/>
 <circle cx="44" cy="135" r="5" fill="#6366F1"/>
 <text class="lbl" x="56" y="139">T1 Memory</text>
-<rect x="185" y="123" width="25" height="11" rx="3" fill="#38BDF8"/>
-<text class="val" x="216" y="132">4</text>
-<rect x="185" y="136" width="118" height="11" rx="3" fill="#A78BFA"/>
-<text class="val-m" x="309" y="145">19</text>
+<rect x="185" y="123" width="19" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="210" y="132">3</text>
+<rect x="185" y="136" width="105" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="296" y="145">17</text>
 <text class="lbl" x="594" y="139">T1</text>
-<rect x="640" y="126" width="27" height="18" rx="4" fill="#6366F1" fill-opacity="0.85"/>
-<text class="val" x="674" y="139">14</text>
+<rect x="640" y="126" width="26" height="18" rx="4" fill="#6366F1" fill-opacity="0.85"/>
+<text class="val" x="673" y="139">14</text>
 <line class="grid" x1="36" y1="192" x2="544" y2="192"/>
 <line class="grid" x1="592" y1="192" x2="944" y2="192"/>
 <circle cx="44" cy="175" r="5" fill="#0EA5E9"/>
 <text class="lbl" x="56" y="179">T2 Plan/Tools/Conv</text>
-<rect x="185" y="163" width="174" height="11" rx="3" fill="#38BDF8"/>
-<text class="val" x="365" y="172">28</text>
-<rect x="185" y="176" width="310" height="11" rx="3" fill="#A78BFA"/>
-<text class="val-m" x="501" y="185">50</text>
+<rect x="185" y="163" width="136" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="327" y="172">22</text>
+<rect x="185" y="176" width="248" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="439" y="185">40</text>
 <text class="lbl" x="594" y="179">T2</text>
-<rect x="640" y="166" width="6" height="18" rx="4" fill="#0EA5E9" fill-opacity="0.85"/>
-<text class="val" x="653" y="179">3</text>
+<rect x="640" y="166" width="9" height="18" rx="4" fill="#0EA5E9" fill-opacity="0.85"/>
+<text class="val" x="656" y="179">5</text>
 <line class="grid" x1="36" y1="232" x2="544" y2="232"/>
 <line class="grid" x1="592" y1="232" x2="944" y2="232"/>
 <circle cx="44" cy="215" r="5" fill="#10B981"/>
 <text class="lbl" x="56" y="219">T3 GenRec/SID</text>
 <rect x="185" y="203" width="12" height="11" rx="3" fill="#38BDF8"/>
 <text class="val" x="203" y="212">2</text>
-<rect x="185" y="216" width="31" height="11" rx="3" fill="#A78BFA"/>
-<text class="val-m" x="222" y="225">5</text>
+<rect x="185" y="216" width="25" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="216" y="225">4</text>
 <text class="lbl" x="594" y="219">T3</text>
 <rect x="640" y="206" width="270" height="18" rx="4" fill="#10B981" fill-opacity="0.85"/>
-<text class="val" x="917" y="219">140</text>
+<text class="val" x="917" y="219">143</text>
 <line class="grid" x1="36" y1="272" x2="544" y2="272"/>
 <line class="grid" x1="592" y1="272" x2="944" y2="272"/>
 <circle cx="44" cy="255" r="5" fill="#F59E0B"/>
 <text class="lbl" x="56" y="259">T4 RL/Credit</text>
-<rect x="185" y="243" width="12" height="11" rx="3" fill="#38BDF8"/>
-<text class="val" x="203" y="252">2</text>
-<rect x="185" y="256" width="37" height="11" rx="3" fill="#A78BFA"/>
-<text class="val-m" x="228" y="265">6</text>
+<rect x="185" y="243" width="6" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="197" y="252">1</text>
+<rect x="185" y="256" width="31" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="222" y="265">5</text>
 <text class="lbl" x="594" y="259">T4</text>
-<rect x="640" y="246" width="122" height="18" rx="4" fill="#F59E0B" fill-opacity="0.85"/>
-<text class="val" x="769" y="259">63</text>
+<rect x="640" y="246" width="123" height="18" rx="4" fill="#F59E0B" fill-opacity="0.85"/>
+<text class="val" x="770" y="259">65</text>
 <line class="grid" x1="36" y1="312" x2="544" y2="312"/>
 <line class="grid" x1="592" y1="312" x2="944" y2="312"/>
 <circle cx="44" cy="295" r="5" fill="#EC4899"/>
@@ -74,28 +74,28 @@
 <rect x="185" y="296" width="6" height="11" rx="3" fill="#A78BFA"/>
 <text class="val-m" x="197" y="305">1</text>
 <text class="lbl" x="594" y="299">T5</text>
-<rect x="640" y="286" width="108" height="18" rx="4" fill="#EC4899" fill-opacity="0.85"/>
-<text class="val" x="755" y="299">56</text>
+<rect x="640" y="286" width="106" height="18" rx="4" fill="#EC4899" fill-opacity="0.85"/>
+<text class="val" x="753" y="299">56</text>
 <line class="grid" x1="36" y1="352" x2="544" y2="352"/>
 <line class="grid" x1="592" y1="352" x2="944" y2="352"/>
 <circle cx="44" cy="335" r="5" fill="#8B5CF6"/>
 <text class="lbl" x="56" y="339">T6 Sim/Bench</text>
-<rect x="185" y="323" width="87" height="11" rx="3" fill="#38BDF8"/>
-<text class="val" x="278" y="332">14</text>
+<rect x="185" y="323" width="74" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="265" y="332">12</text>
 <rect x="185" y="336" width="143" height="11" rx="3" fill="#A78BFA"/>
 <text class="val-m" x="334" y="345">23</text>
 <text class="lbl" x="594" y="339">T6</text>
-<rect x="640" y="326" width="35" height="18" rx="4" fill="#8B5CF6" fill-opacity="0.85"/>
-<text class="val" x="682" y="339">18</text>
+<rect x="640" y="326" width="42" height="18" rx="4" fill="#8B5CF6" fill-opacity="0.85"/>
+<text class="val" x="689" y="339">22</text>
 <line class="grid" x1="36" y1="392" x2="544" y2="392"/>
 <line class="grid" x1="592" y1="392" x2="944" y2="392"/>
 <circle cx="44" cy="375" r="5" fill="#EF4444"/>
 <text class="lbl" x="56" y="379">T7 Evolve/Safe</text>
-<rect x="185" y="363" width="74" height="11" rx="3" fill="#38BDF8"/>
-<text class="val" x="265" y="372">12</text>
-<rect x="185" y="376" width="192" height="11" rx="3" fill="#A78BFA"/>
-<text class="val-m" x="383" y="385">31</text>
+<rect x="185" y="363" width="56" height="11" rx="3" fill="#38BDF8"/>
+<text class="val" x="247" y="372">9</text>
+<rect x="185" y="376" width="186" height="11" rx="3" fill="#A78BFA"/>
+<text class="val-m" x="377" y="385">30</text>
 <text class="lbl" x="594" y="379">T7</text>
-<rect x="640" y="366" width="21" height="18" rx="4" fill="#EF4444" fill-opacity="0.85"/>
-<text class="val" x="668" y="379">11</text>
+<rect x="640" y="366" width="25" height="18" rx="4" fill="#EF4444" fill-opacity="0.85"/>
+<text class="val" x="672" y="379">13</text>
 </svg>

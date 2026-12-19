@@ -592,7 +592,7 @@
       "decision": "conference-paper",
       "abstract": "Most recommendation benchmarks evaluate how well a model imitates user behavior. In financial advisory, however, observed actions can be noisy or short-sighted under market volatility and may conflict with a user's long-term goals. Treating what users chose as the sole ground truth, therefore, conflates behavioral imitation with decision quality. We introduce Conv-FinRe, a conversational and longitudinal benchmark for stock recommendation that evaluates LLMs beyond behavior matching. Given an onboarding interview, step-wise market context, and advisory dialogues, models must generate rankings over a fixed investment horizon. Crucially, Conv-FinRe provides multi-view references that distinguish descriptive behavior from normative utility grounded in investor-specific risk preferences, enabling diagnosis of whether an LLM follows rational analysis, mimics user noise, or is driven by market momentum. We build the benchmark from real market data and human decision trajectories, instantiate controlled advisory conversations, and evaluate a suite of state-of-the-art LLMs. Results reveal a persistent tension between rational decision quality and behavioral alignment: models that perform well on utility-based ranking often fail to match user choices, whereas behaviorally aligned models can overfit short-term noise. The dataset is publicly released on Hugging Face. https://huggingface.co/collections/TheFinAI/conv-finre, and the codebase is available on GitHub. https://github.com/The-FinAI/Conv-FinRe.",
       "arxiv_id": "",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T6",
       "paradigms": [
         "Conversational"
@@ -1278,8 +1278,8 @@
       "decision": "conference-paper",
       "abstract": "Recent years have seen a surge of research into conversational recommender systems (CRS). Among existing datasets, ReDial is the most widely used benchmark, cited in hundreds of studies. However, variations in how the dataset is preprocessed and used in experiments, particularly in the definition of ground-truth items, make it difficult to compare results across studies. These comparisons are further complicated by confounding factors such as the choice of the underlying large language model (LLM) and the use of external data sources. In this work, we revisit seven prominent CRS methods across three architectural families and evaluate them under standardized conditions. Our reproducibility study reveals a ``granularity gap,'' where fine-grained ranking (Recall@1) is highly sensitive to implementation details, while our replicability analysis shows that nearly 50% of reported accuracy stems from ``repetition shortcuts'' that are absent in novelty-focused evaluation. Furthermore, we find that performance gains are often driven more by the capacity of the LLM backbone than by specific architectural innovations. Finally, by applying user-centric utility metrics, we demonstrate that traditional recall frequently overstates a system's actual conversational effectiveness. This work establishes a transparent, controlled baseline and promotes evaluation practices that prioritize novelty and interaction efficiency.",
       "arxiv_id": "2605.13053",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T6",
       "paradigms": [
         "Conversational"
       ],
@@ -1648,8 +1648,8 @@
       "decision": "conference-paper",
       "abstract": "Click-through rate (CTR) prediction is a pivotal component in large-scale industrial systems. Historically, CTR prediction paradigms have been confined to monolithic architectures governed by a single-policy optimization process. However, such isolated learning paths lack the intrinsic evolutionary mechanisms necessary for optimal convergence. Without policy diversity and internal competition, models tend to get trapped in local optima as performance reaches saturation, hindering further breakthroughs in modeling capacity. In this paper, we propose DPEO (Dynamic Preference Evolution Optimization), a co-evolutionary framework that transforms CTR modeling into a dynamic policy contention task. DPEO decouples the monolithic architecture into dual sub-learners to induce policy diversity, constructing an internal preference landscape without external rewards. A performance-driven Role Arbiter then dynamically designates the superior sub-learner as the Reference Policy and the other sub-learner as the Target Policy per batch, driving continuous model evolution. Through an asymmetric gradient flow, the target policy is optimized to surpass the reference policy in both probability and logit spaces. This process drives a co-evolution, enabling the sub-learners to serve as alternating evolutionary benchmarks and 'self-evolve' toward the global optimum. Extensive experiments on public benchmarks and a massive industrial dataset with over 10 billion samples demonstrate that DPEO significantly outperforms state-of-the-art models.",
       "arxiv_id": "",
-      "scope": "Core-Agent",
-      "topic": "T7",
+      "scope": "Adjacent-Rec",
+      "topic": "T4",
       "paradigms": [
         "Industrial"
       ],
@@ -4353,8 +4353,8 @@
       "decision": "conference-paper",
       "abstract": "Generative Recommendation (GR) has exhibited great potential by modeling item transitions as a sequence-to-sequence task. Despite the success of GR, existing frameworks primarily focus on modeling individual user sequences within a constrained internal parametric space, failing to explicitly leverage cross-user collaborative signals. To address this issue, we propose OMEGA, a cOllaborative MEmory augmentation framework for Generative recommendAtion. OMEGA bridges the gap between implicit parametric knowledge and explicit collaborative signals. We first introduce a latent context compression method that utilizes learnable query tokens to distill sequential user behavior into compact representations, significantly reducing storage overhead. These compressed representations are aggregated into a collaborative memory bank, serving as an explicit repository of global behavioral patterns. To ensure precise knowledge acquisition, we design a lightweight and target-aware retrieval mechanism that identifies pertinent memories by considering both sequence-level and target-level similarities. Furthermore, a context-aware integration module, equipped with a gated cross-attention mechanism, is employed to adaptively fuse the retrieved collaborative memories with the local user context while mitigating the interference of noisy patterns. Empirical evaluations on multiple real-world datasets demonstrate that OMEGA significantly outperforms existing advanced GR models, validating the potential of external memory as a complement to the generative paradigm.",
       "arxiv_id": "2608.01315",
-      "scope": "Core-Agent",
-      "topic": "T1",
+      "scope": "Adjacent-Rec",
+      "topic": "T3",
       "paradigms": [
         "Sequential",
         "Industrial"
@@ -4517,7 +4517,7 @@
       "decision": "conference-paper",
       "abstract": "Current LLM-based conversational recommender systems (CRS) primarily optimize recommendation accuracy and user satisfaction. We identify an underexplored vulnerability in which recommendation outputs may negatively impact users by violating personalized safety constraints, when individualized safety sensitivities—such as trauma triggers, self-harm history, or phobias—are implicitly inferred from the conversation but not respected during recommendation. We formalize this challenge as personalized CRS safety and introduce SafeRec, a new benchmark dataset designed to systematically evaluate safety risks in LLM-based CRS under user-specific constraints. To further address this problem, we propose SafeCRS, a safety-aware training framework that integrates Safe Supervised Fine-Tuning (Safe-SFT) with Safe Group reward–Decoupled Normalization Policy Optimization (Safe-GDPO) to jointly optimize recommendation quality and personalized safety alignment. Extensive experiments on SafeCRS demonstrate that SafeCRS reduces safety violation rates by up to 96.5% relative to the strongest recommendation-quality baseline while maintaining competitive recommendation quality. Warning: This paper contains potentially harmful and offensive content.",
       "arxiv_id": "2603.03536",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T7",
       "paradigms": [
         "Conversational"
@@ -4548,7 +4548,7 @@
       "decision": "conference-paper",
       "abstract": "Conversational Recommender Systems (CRS) powered by Large Language Models (LLMs) enable users to articulate explicit and dynamic preferences, overcoming the limitations of fixed templates. However, despite their superior semantic proficiency, LLMs have not yet achieved corresponding improvements in recommendation accuracy. This discrepancy arises from a fundamental representation gap: while LLMs operate within a semantic space, they lack the behavioral grounding needed to encode user behavioral patterns, such as item co-occurrences, which are crucial for accurate recommendations. To address this, we propose a model-agnostic Variational EM Framework for Bridging Semantics and Behavior in LLM-based Conversational Recommendation (LatentCRS). Based on the observation that dialogue and interactions reflect the same latent intent, LatentCRS uses a variational expectation-maximization (EM) procedure, where user intent connects semantic representations with behavioral patterns. Extensive experiments on real-world datasets demonstrate that LatentCRS effectively bridges the representation gap and outperforms baselines.",
       "arxiv_id": "",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T2",
       "paradigms": [
         "Conversational"
@@ -5601,8 +5601,8 @@
       "decision": "conference-paper",
       "abstract": "Multimodal Conversational Recommender Systems (MCRSs) hold the promise of capturing ineffable user preferences in diverse modalities and multi-turn interactions. However, existing paradigms based on Multimodal Large Language Models (MLLMs) are fundamentally constrained: They either are restricted by external retrievers or suffer from severe information bottlenecks by translating visual intents into intermediate textual descriptions. To transcend these limitations, we propose GLaVis (Generative Latent Visual Queries), an end-to-end generative visual retrieval framework, which enables an MLLM to directly produce continuous latent embeddings as visual queries for multimodal conversational recommendation. To bridge the semantic gap between MLLM representations and the visual space of the item, we integrate a lightweight visual query projector into the MLLM backbone. This module maps internal hidden states to the visual embedding space, using a reason-before-generation paradigm to ensure that the generated queries are deeply grounded in the multimodal context. Furthermore, to unify recommendation (i.e., visual retrieval) and natural language response generation within a single framework, we devise a multi-stage training strategy. By integrating meta-alignment via supervised fine-tuning with task-oriented reinforcement learning using Group Relative Policy Optimization (GRPO), we jointly optimize the dual objectives of precise visual alignment and response generation. Extensive experiments on two public datasets (MMD and FashionRec) demonstrate that GLaVis significantly outperforms state-of-the-art baselines in both visual recommendation accuracy and response quality. Our code is available at https://github.com/yt556677/GLaVis.",
       "arxiv_id": "",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T3",
       "paradigms": [
         "Conversational",
         "Multimodal",
@@ -7495,7 +7495,7 @@
       "decision": "conference-paper",
       "abstract": "Conversational Recommendation Systems (CRS) aim to achieve two primary objectives: recommending relevant items and generating natural language responses. While recommendation accuracy is effectively measured by established ranking metrics, the evaluation of response generation poses a more fundamental challenge. Although human evaluation remains the gold standard, its cost and scalability constraints have motivated the adoption of LLM-as-a-judge as a promising proxy, whose alignment with human judgment in the context of CRS remains an open question. In this paper, we present the first user study to empirically assess the reliability of LLM-as-a-judge for evaluating CRS responses. We sample 20 multi-turn music recommendation sessions and generate candidate system responses using four instruction-tuned LLMs, inducing variance in response quality across model scales. We collect n = 400 ratings from 20 domain-expert annotators, who evaluate each response across two dimensions: Personalization Quality and Explanation Quality. Through bootstrapped correlation analysis, we find that LLM-based judges exhibit moderate positive alignment with human assessments and outperform all reference-based baselines. Furthermore, we analyze how judge performance varies according to model scale and conditioning information, providing practical guidance for deploying LLM-as-a-judge. 1",
       "arxiv_id": "",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T6",
       "paradigms": [
         "Conversational"
@@ -9605,7 +9605,7 @@
       "decision": "conference-paper",
       "abstract": "Conversational recommender systems (CRS) pursue ever-deeper personalization, dissolving the separation between system and user that earlier paradigms maintained, by modeling individual preferences, memories, and emotional states through sustained dialogue. This paper argues that this trajectory carries a safety liability intrinsic to personalization itself. Benign, organically accumulated user context degrades safety alignment across frontier LLMs through intent legitimation, memory-induced sycophancy, and cross-domain leakage, none of which require adversarial input. The vulnerability is compounded by a formal property of RLHF training that amplifies sycophantic tendencies, meaning the base LLMs on which CRS are built already carry a predisposition that personalization deepens. Emotionally vulnerable users are disproportionately affected, with population-level evidence of increasing emotional dependency and safety performance that degrades as user emotional intensity increases. This position paper traces the field’s evolution toward conversational personalization, then presents mechanistic and real-world evidence that the CRS research objective and the alignment community’s safety vulnerability are structurally identical. We further ask whether better alignment, architectural decoupling, or scale can resolve it. We argue that the CRS community is well positioned to lead the development of personalization approaches that are safety-aware by design rather than safety-compromised by default.",
       "arxiv_id": "",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T7",
       "paradigms": [
         "Conversational"
@@ -9971,8 +9971,8 @@
       "decision": "conference-paper",
       "abstract": "This work adopts an interdisciplinary approach to investigate how interactions with conversational recommender systems (CRSs) can foster user trust, compared to faceted search interfaces commonly used in e-commerce. We present an empirical comparison between a system-driven CRS and a functionally equivalent faceted search system, isolating the effect of interaction modality through a between-participants user study (N = 144). Although perceived explainability was strongly associated with trust and anthropomorphism was weakly associated with trust across both conditions, no significant differences between conditions emerged in trust, perceived explainability, or anthropomorphism. In contrast, CRS users reported significantly lower perceived control. This difference reflects a design trade-off: the system-driven structure constrained user actions in order to ensure safe dialogue. Our results suggest that designers must balance the benefits of structured guidance against the agency cost of delegating control to the system.",
       "arxiv_id": "",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T6",
       "paradigms": [
         "Conversational"
       ],
@@ -10209,7 +10209,7 @@
       "decision": "conference-paper",
       "abstract": "Conversational recommender systems (CRS) have made substantial progress leveraging LLMs for preference elicitation and recommendation. Yet recent evidence suggests the field is approaching a structural ceiling: (1) recommendation accuracy degrades with deeper elicitation through a recall-specificity asymmetry, (2) the field’s most widely used metric shows near-zero correlation with self-reported user satisfaction, and (3) evaluation infrastructure suffers from reliability failures, benchmark biases, and invisibility to deceptive behaviors. This blue sky paper argues that moving past these limits requires a shift along two axes. Forward: from modeling only what users prefer toward understanding how they express preferences and why they hold them, engaging constructs such as linguistic hedging, conversational style, and motivational structure that current systems discard, and shifting from aggregate to individual-level evaluation. Outward: toward transdisciplinary engagement with psycholinguistics and pragmatics, which offer operationalizable tools for interpreting what users implicate beyond what they state, and with behavioral economics and cognitive science, which establish that preferences are constructed through interaction rather than retrieved from stable internal states. We propose the intersection of psycholinguistics and cognitive science as the most productive starting point for modeling users as whole persons rather than collections of attribute preferences.",
       "arxiv_id": "",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T2",
       "paradigms": [
         "Conversational"
@@ -10423,8 +10423,8 @@
       "decision": "conference-paper",
       "abstract": "Conversational recommender systems can exploit structured, collaborative, textual, and visual evidence, but fixed multimodal fusion cannot adapt evidence use to each dialogue. Building on MSCRS [24], we propose Query-Aware Multimodal Routing for Conversational Recommendation (QAMR-CRS), which predicts modality weights from dialogue context and mentioned entities, routes knowledge graph, co-occurrence, text-similarity, and image-similarity evidence at the entity level, and converts the routed evidence into prompt prefixes. In controlled 10-seed experiments, QAMR-CRS significantly improves Recall@10, Recall@50, NDCG@10, and NDCG@50 on ReDial and Recall@50 on INSPIRED over matched MSCRS reproductions. Ablations attribute the principal gains to query-dependent routing, while routing analysis shows that validation-selected residual calibration mitigates KG-dominant modality concentration with a modest ranking trade-off. Code is available at https://github.com/HyelimPark77/QAMR-CRS.",
       "arxiv_id": "",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T3",
       "paradigms": [
         "Conversational",
         "Multimodal"
@@ -10982,7 +10982,7 @@
       "decision": "Accept (Poster)",
       "abstract": "Large language models (LLMs) are reshaping the recommender system paradigm by enabling users to express preferences and receive recommendations through conversations. Yet, aligning LLMs to the recommendation task remains challenging: pretrained LLMs often generate out-of-catalog items, violate required output formats, and their ranking quality degrades sharply toward the end of the generated list. To this end, we propose ConvRec-R1, a two-stage framework for end-to-end training of LLM-based conversational recommender systems. In Stage 1, we construct a behavioral-cloning dataset with a Remap-Reflect-Adjust pipeline, which produces high-quality, catalog-grounded demonstrations from powerful blackbox LLMs to warm-start the RL training. In Stage 2, we propose Rank-GRPO, a principled extension of group relative policy optimization (GRPO) tailored to tasks with rank-style outputs. Rank-GRPO treats each rank in the recommendation list as the unit instead of token (too fine-grained) or sequence (too coarse), redefining rewards to remove non-causal credit assignment and introducing a rank-level importance ratio based on the geometric mean of rank-wise token probabilities to stabilize policy updates. Experiments on the on the Reddit-v2 and Redial datasets show that ConvRec-R1 converges faster and achieves higher Recall and NDCG than GRPO-style baselines. Code and datasets are released at https://github.com/yaochenzhu/Rank-GRPO.",
       "arxiv_id": "",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T4",
       "paradigms": [
         "Conversational"
@@ -13696,8 +13696,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T7",
+      "scope": "Adjacent-Rec",
+      "topic": "T1",
       "paradigms": [],
       "title": "Self-Evolving Memory for Generative Recommendation",
       "authors": [
@@ -14409,7 +14409,7 @@
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
       "scope": "Core-Agent",
-      "topic": "T3",
+      "topic": "T6",
       "paradigms": [
         "Sequential",
         "Industrial"
@@ -14478,8 +14478,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T3",
       "paradigms": [
         "Conversational"
       ],
@@ -14552,8 +14552,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T6",
       "paradigms": [
         "Conversational",
         "Multimodal"
@@ -14861,7 +14861,7 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T4",
       "paradigms": [
         "Conversational"
@@ -15213,8 +15213,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T3",
       "paradigms": [
         "Conversational",
         "Multimodal"
@@ -15370,7 +15370,7 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T7",
       "paradigms": [
         "Industrial"
@@ -15508,7 +15508,7 @@
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
       "scope": "Core-Agent",
-      "topic": "T1",
+      "topic": "T7",
       "paradigms": [],
       "title": "GuardAgent: A Memory-Augmented Agentic Framework for Adaptive Detection of Adversarial Promotions in LLM-Based Recommendation",
       "authors": [
@@ -15758,8 +15758,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T3",
       "paradigms": [
         "Conversational",
         "Multimodal",
@@ -16038,8 +16038,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T6",
       "paradigms": [
         "Sequential",
         "Conversational"
@@ -16256,8 +16256,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T5",
       "paradigms": [
         "Conversational"
       ],
@@ -16285,8 +16285,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T1",
+      "scope": "Adjacent-Rec",
+      "topic": "T5",
       "paradigms": [
         "Conversational"
       ],
@@ -16315,8 +16315,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T5",
       "paradigms": [
         "Conversational"
       ],
@@ -16883,8 +16883,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T3",
       "paradigms": [
         "Conversational",
         "Industrial"
@@ -17094,7 +17094,7 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
+      "scope": "Adjacent-Rec",
       "topic": "T6",
       "paradigms": [
         "Conversational",
@@ -17129,8 +17129,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T6",
       "paradigms": [
         "Conversational",
         "Multimodal",
@@ -17372,8 +17372,8 @@
     {
       "track": "Track3-arXiv2026",
       "venue": "arXiv-2026",
-      "scope": "Core-Agent",
-      "topic": "T2",
+      "scope": "Adjacent-Rec",
+      "topic": "T6",
       "paradigms": [
         "Conversational"
       ],
@@ -27782,20 +27782,20 @@
       "conf_all_recsys": 23,
       "conf_core_agent": 2,
       "conf_adjacent_rec": 11,
-      "arxiv_core_agent": 2
+      "arxiv_core_agent": 1
     },
     {
       "institution": "JD.com",
       "conf_all_recsys": 22,
-      "conf_core_agent": 1,
-      "conf_adjacent_rec": 15,
+      "conf_core_agent": 0,
+      "conf_adjacent_rec": 16,
       "arxiv_core_agent": 1
     },
     {
       "institution": "Renmin University of China (RUC)",
       "conf_all_recsys": 20,
-      "conf_core_agent": 4,
-      "conf_adjacent_rec": 10,
+      "conf_core_agent": 3,
+      "conf_adjacent_rec": 11,
       "arxiv_core_agent": 8
     },
     {
@@ -27808,15 +27808,15 @@
     {
       "institution": "Amazon",
       "conf_all_recsys": 20,
-      "conf_core_agent": 5,
-      "conf_adjacent_rec": 9,
+      "conf_core_agent": 4,
+      "conf_adjacent_rec": 10,
       "arxiv_core_agent": 1
     },
     {
       "institution": "ByteDance",
       "conf_all_recsys": 19,
-      "conf_core_agent": 3,
-      "conf_adjacent_rec": 5,
+      "conf_core_agent": 2,
+      "conf_adjacent_rec": 6,
       "arxiv_core_agent": 0
     },
     {
@@ -27866,7 +27866,7 @@
       "conf_all_recsys": 16,
       "conf_core_agent": 2,
       "conf_adjacent_rec": 5,
-      "arxiv_core_agent": 3
+      "arxiv_core_agent": 2
     },
     {
       "institution": "Beihang University",
@@ -27892,8 +27892,8 @@
     {
       "institution": "Microsoft",
       "conf_all_recsys": 14,
-      "conf_core_agent": 3,
-      "conf_adjacent_rec": 7,
+      "conf_core_agent": 1,
+      "conf_adjacent_rec": 9,
       "arxiv_core_agent": 2
     },
     {
@@ -27913,16 +27913,16 @@
     {
       "institution": "KAIST",
       "conf_all_recsys": 13,
-      "conf_core_agent": 2,
-      "conf_adjacent_rec": 3,
+      "conf_core_agent": 1,
+      "conf_adjacent_rec": 4,
       "arxiv_core_agent": 1
     },
     {
       "institution": "UIUC",
       "conf_all_recsys": 13,
-      "conf_core_agent": 3,
-      "conf_adjacent_rec": 7,
-      "arxiv_core_agent": 3
+      "conf_core_agent": 2,
+      "conf_adjacent_rec": 8,
+      "arxiv_core_agent": 2
     },
     {
       "institution": "Ant Group",
@@ -28018,8 +28018,8 @@
     {
       "institution": "Hong Kong Baptist University",
       "conf_all_recsys": 9,
-      "conf_core_agent": 1,
-      "conf_adjacent_rec": 2,
+      "conf_core_agent": 0,
+      "conf_adjacent_rec": 3,
       "arxiv_core_agent": 1
     },
     {
@@ -28081,8 +28081,8 @@
     {
       "institution": "University of Illinois Chicago",
       "conf_all_recsys": 8,
-      "conf_core_agent": 3,
-      "conf_adjacent_rec": 4,
+      "conf_core_agent": 2,
+      "conf_adjacent_rec": 5,
       "arxiv_core_agent": 1
     },
     {
@@ -28095,9 +28095,9 @@
     {
       "institution": "Sungkyunkwan University",
       "conf_all_recsys": 7,
-      "conf_core_agent": 2,
-      "conf_adjacent_rec": 1,
-      "arxiv_core_agent": 2
+      "conf_core_agent": 1,
+      "conf_adjacent_rec": 2,
+      "arxiv_core_agent": 1
     },
     {
       "institution": "Johannes Kepler University of Linz",
@@ -28123,8 +28123,8 @@
     {
       "institution": "Nanjing University",
       "conf_all_recsys": 7,
-      "conf_core_agent": 1,
-      "conf_adjacent_rec": 3,
+      "conf_core_agent": 0,
+      "conf_adjacent_rec": 4,
       "arxiv_core_agent": 0
     },
     {
@@ -28139,7 +28139,7 @@
       "conf_all_recsys": 7,
       "conf_core_agent": 1,
       "conf_adjacent_rec": 2,
-      "arxiv_core_agent": 4
+      "arxiv_core_agent": 2
     }
   ]
 }

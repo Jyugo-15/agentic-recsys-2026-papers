@@ -1,47 +1,43 @@
 # 2026 六大顶会 Core-Agent 推荐论文全集
 
-> 覆盖 SIGIR / KDD / WWW / RecSys / ICLR / NeurIPS 2026 正式录用，共 **63 篇**，每篇附 3–4 句中文核心要点 · [← 中文总览](../README.zh-CN.md) / [English](../README.md)
+> 覆盖 SIGIR / KDD / WWW / RecSys / ICLR / NeurIPS 2026 正式录用，共 **50 篇**，每篇附 3–4 句中文核心要点 · [← 中文总览](../README.zh-CN.md) / [English](../README.md)
 
 ## 🧭 目录
 
 - [🗂️ 导航分组](#nav-groups)
 - [📋 完整清单](#full-list)
-  - [💾 用户状态与长期记忆（4 篇）](#t1)
-  - [🛠️ 规划、工具调度与对话 Agent（28 篇）](#t2)
+  - [💾 用户状态与长期记忆（3 篇）](#t1)
+  - [🛠️ 规划、工具调度与对话 Agent（22 篇）](#t2)
   - [🧬 生成式推理与 Semantic ID（2 篇）](#t3)
-  - [🎯 RL 后训练、奖励与信用分配（2 篇）](#t4)
+  - [🎯 RL 后训练、奖励与信用分配（1 篇）](#t4)
   - [⚖️ 因果推断、去偏与反事实推荐（1 篇）](#t5)
-  - [📊 用户模拟、沙盒与评测基准（14 篇）](#t6)
-  - [🛡️ 离线自进化、Agentic Web 与安全隐私（12 篇）](#t7)
+  - [📊 用户模拟、沙盒与评测基准（12 篇）](#t6)
+  - [🛡️ 离线自进化、Agentic Web 与安全隐私（9 篇）](#t7)
 
 <a id="nav-groups"></a>
 ## 🗂️ 导航分组
 
 | 图标 | 主题 | 数量 | 关注点 |
 | :---: | :--- | :---: | :--- |
-| 💾 | [用户状态与长期记忆 / User State & Lifelong Memory](#t1) | 4 | 围绕情节/协同/信念状态记忆、多兴趣演化、记忆压缩遗忘与长期用户画像建模展开。 |
-| 🛠️ | [规划、工具调度与对话 Agent / Planning, Tools & Conversational Agents](#t2) | 28 | 整理工具集成/路由、多智能体规划与辩论、主动追问澄清、隐性约束挖掘与无解拒答。 |
+| 💾 | [用户状态与长期记忆 / User State & Lifelong Memory](#t1) | 3 | 围绕情节/协同/信念状态记忆、多兴趣演化、记忆压缩遗忘与长期用户画像建模展开。 |
+| 🛠️ | [规划、工具调度与对话 Agent / Planning, Tools & Conversational Agents](#t2) | 22 | 整理工具集成/路由、多智能体规划与辩论、主动追问澄清、隐性约束挖掘与无解拒答。 |
 | 🧬 | [生成式推理与 Semantic ID / Generative Reasoning & Semantic ID](#t3) | 2 | 覆盖生成式推荐/检索、Semantic ID 词表与对齐、扩散/流匹配推荐与思维链推理。 |
-| 🎯 | [RL 后训练、奖励与信用分配 / RL Post-Training, Reward & Credit Assignment](#t4) | 2 | 聚焦 GRPO/DPO/自蒸馏 RL、过程奖励建模、多轮信用分配、Bandit 探索与多目标策略优化。 |
+| 🎯 | [RL 后训练、奖励与信用分配 / RL Post-Training, Reward & Credit Assignment](#t4) | 1 | 聚焦 GRPO/DPO/自蒸馏 RL、过程奖励建模、多轮信用分配、Bandit 探索与多目标策略优化。 |
 | ⚖️ | [因果推断、去偏与反事实推荐 / Causal, Debiasing & Counterfactual Rec](#t5) | 1 | 涵盖流行度/曝光/位置/选择偏差去除、反事实推理、因果表征学习与 OOD 泛化。 |
-| 📊 | [用户模拟、沙盒与评测基准 / User Simulation, Benchmarks & Evaluation](#t6) | 14 | 面向 LLM 用户模拟器、交互沙盒、模拟器保真度审计、离线 A/B 测试与可验证推荐基准。 |
-| 🛡️ | [离线自进化、Agentic Web 与安全隐私 / Self-Evolving, Agentic Web & Safety/Privacy](#t7) | 12 | 围绕自进化算法工程 Agent、个人代理与平台博弈（Agentic Web）、投毒/推广攻防与遗忘隐私展开。 |
+| 📊 | [用户模拟、沙盒与评测基准 / User Simulation, Benchmarks & Evaluation](#t6) | 12 | 面向 LLM 用户模拟器、交互沙盒、模拟器保真度审计、离线 A/B 测试与可验证推荐基准。 |
+| 🛡️ | [离线自进化、Agentic Web 与安全隐私 / Self-Evolving, Agentic Web & Safety/Privacy](#t7) | 9 | 围绕自进化算法工程 Agent、个人代理与平台博弈（Agentic Web）、投毒/推广攻防与遗忘隐私展开。 |
 
 <a id="full-list"></a>
 ## 📋 完整清单
 
 <a id="t1"></a>
-### 💾 用户状态与长期记忆 / User State & Lifelong Memory（4 篇）
+### 💾 用户状态与长期记忆 / User State & Lifelong Memory（3 篇）
 
 > 围绕情节/协同/信念状态记忆、多兴趣演化、记忆压缩遗忘与长期用户画像建模展开。
 
 - **[PEARL: Profile-based Explainable Agent for Edge LLM Recommendation via Latent Decomposition](https://doi.org/10.1145/3805712.3809957)** — `SIGIR-2026` · _Sungkyunkwan University_
   <br>**问题与动机**：在端侧部署 2B 级小参数 LLM 时，不同模型在各类用户画像上的行为表现差异显著，单一固定模型难以泛化到多样用户，且现有模型选择方式缺乏透明依据。
   <br>**核心方法**：提出画像驱动的可解释模型推荐智能体 PEARL，先刻画各候选端侧模型的画像对齐指纹，再将其分解投影到低相关性的共享潜空间；推理时将新用户画像映射至同一潜空间即可直接匹配最优端侧模型，并依据主导潜维度给出自然语言选择解释。
-
-- **[Collaborative Memory Augmentation for Generative Recommendation](https://doi.org/10.1145/3770855.3818179)** — `KDD-2026` · [`arXiv:2608.01315`](https://arxiv.org/abs/2608.01315) · _Renmin University of China (RUC) · ByteDance_
-  <br>**问题与动机**：现有生成式推荐主要在受限的内部参数空间内对单个用户序列进行端到端建模，未能显式存储和利用跨用户的全局协同行为信号，限制了对群体模式的借鉴能力。
-  <br>**核心方法**：提出协同记忆增强的生成式推荐框架 OMEGA。先利用可学习查询 token 将用户序列压缩为紧凑表征并汇聚成全局协同记忆库；生成时通过轻量级目标感知检索模块兼顾序列与目标相似度检索相关跨用户记忆，再经门控交叉注意力将其自适应融合至当前上下文并抑制噪声。
 
 - **[ScienceDB AI: An LLM-Driven Agentic Recommender System for Large-Scale Scientific Data Sharing Services](https://doi.org/10.1145/3770855.3818479)** — `KDD-2026` · [`arXiv:2601.01118`](https://arxiv.org/abs/2601.01118) · _Chinese Academy of Sciences (CAS)_
   <br>**问题与动机**：科研数据集蕴含复杂的领域知识与实验语境，传统协同过滤方法难以理解研究者的深层科研意图；同时在面向大型科学数据共享平台的多轮交互推荐中，还面临对话上下文冗长及推荐结果缺乏可信引文依据的痛点。
@@ -52,13 +48,9 @@
   <br>**核心方法**：提出智能体推荐框架 AgentDR，将全库排序任务委托给可扩展的传统推荐工具以杜绝幻觉，同时让 LLM 智能体结合用户历史一方面依据个性化工具适配度整合多路工具输出，另一方面对物品间隐含的替代与互补关系进行常识推理以精准还原用户意图。
 
 <a id="t2"></a>
-### 🛠️ 规划、工具调度与对话 Agent / Planning, Tools & Conversational Agents（28 篇）
+### 🛠️ 规划、工具调度与对话 Agent / Planning, Tools & Conversational Agents（22 篇）
 
 > 整理工具集成/路由、多智能体规划与辩论、主动追问澄清、隐性约束挖掘与无解拒答。
-
-- **[A Standardized Re-evaluation of Conversational Recommender Systems on the ReDial Dataset](https://doi.org/10.1145/3805712.3808573)** — `SIGIR-2026` · [`arXiv:2605.13053`](https://arxiv.org/abs/2605.13053) · _University of Stavanger_
-  <br>**问题与动机**：ReDial 是对话推荐领域最常用的基准数据集，但各研究在数据预处理、真实物品定义、LLM 底座选择及外部数据使用上的差异，使跨方法性能难以公平比较且真实对话效用被掩盖。
-  <br>**核心方法**：在统一标准化条件下对三类架构共七种主流对话推荐方法开展可复现与可重复性重估：严格对齐数据预处理与目标定义以剥离 LLM 骨干容量与外部数据等混淆因素，区分新颖性评测与“重复捷径”效应，并引入以用户为中心的效用指标替代单一召回率进行诊断分析。
 
 - **[Building a Production Shopping Agent at Scale](https://doi.org/10.1145/3805712.3808408)** — `SIGIR-2026` · _Amazon_
   <br>**问题与动机**：将对话式购物智能体从研究原型推向大规模工业生产时，系统必须同时在准确率、低延迟、可靠性与成本控制上满足严苛约束，单纯的 LLM 原型难以可靠承接海量真实流量。
@@ -72,17 +64,9 @@
   <br>**问题与动机**：对话式推荐依赖偏好引导主动采集用户线索，但现有研究多侧重显式物品属性询问且采用静态策略，对“何时询问”以及“不同对话阶段如何动态切换属性级与物品级引导”缺乏系统探索。
   <br>**核心方法**：从阶段感知视角研究动态偏好引导并提出三部分设计：实证揭示早期适用属性询问、偏好明晰后适用物品引导的阶段规律；构建包含引导必要性与策略标注的数据集 InPE；提出基于混合专家架构（MoE）的策略建模模型 COPE，依据对话上下文动态决策引导时机与方式。
 
-- **[GLaVis: Generative Latent Visual Queries for Multimodal Conversational Recommender Systems with MLLMs](https://doi.org/10.1145/3770855.3818070)** — `KDD-2026` · _Hong Kong Baptist University_
-  <br>**问题与动机**：基于 MLLM 的多模态对话推荐虽能捕获多轮交互中的复杂偏好，但现有方案或受限于外部检索器接口，或因强行将视觉意图转译为文本描述而造成严重的信息瓶颈。
-  <br>**核心方法**：提出端到端生成式视觉检索框架 GLaVis，在 MLLM 主干中集成轻量视觉查询投影器，遵循“先推理后生成”范式将内部隐状态直接映射为物品视觉空间的连续潜向量查询；训练结合监督微调元对齐与基于 GRPO 的强化学习，协同优化视觉对齐与语言回复质量。
-
 - **[Interactive Recommendation Agent with Active User Commands](https://doi.org/10.1145/3770855.3817619)** — `KDD-2026` · _Renmin University of China (RUC) · Alibaba Group · Chinese Academy of Sciences (CAS)_
   <br>**问题与动机**：传统推荐系统依赖点赞、跳过等粗粒度被动反馈，既无法捕捉用户细微的交互动机，也难以区分具体是哪些物品属性驱动了满意或不满意，导致意图与系统理解长期错位。
   <br>**核心方法**：提出支持实时自然语言指令的主动交互式推荐范式 IRF 及双智能体系统 RecBot：解析智能体将用户语言指令转化为结构化偏好，规划智能体动态编排自适应工具链实时调整推荐策略；并采用仿真增强的知识蒸馏方法，在保持推理能力的同时满足部署效率要求。
-
-- **[LatentCRS: A Variational EM Framework for Bridging Semantics and Behavior in LLM-based Conversational Recommendation](https://doi.org/10.1145/3770855.3818202)** — `KDD-2026` · _Nanjing University_
-  <br>**问题与动机**：基于 LLM 的对话推荐虽能捕捉显式动态偏好，但因 LLM 处于语义空间而缺乏物品共现等协同行为建模能力，导致语义理解与推荐精度间存在根本表示鸿沟。
-  <br>**核心方法**：提出模型无关的变分期望最大化（EM）框架 LatentCRS，基于对话文本与交互行为同源于用户潜在意图的假设，以潜意图为桥梁交替优化语义表示与行为模式，在迭代推断与参数更新中实现语义空间与行为空间的对齐融合。
 
 - **[Mixture-of-Experts Knowledge Graph Retrieval-Augmented Generation for Multi-Agent LLM-based Recommendation](https://doi.org/10.1145/3770855.3817630)** — `KDD-2026` · [`arXiv:2605.28175`](https://arxiv.org/abs/2605.28175) · _Hong Kong Polytechnic University (PolyU) · National University of Singapore (NUS)_
   <br>**问题与动机**：知识图谱检索增强生成（KG-RAG）推荐中，固定粒度检索难以兼顾简单与复杂查询；将图结构线性化为文本易引入噪声与结构损失，且检索粒度缺乏直接监督信号，难以实现端到端联合学习。
@@ -120,21 +104,9 @@
   <br>**问题与动机**：对话式推荐智能体需自主完成工具选择、排序与调用规划，但在产品冷启动阶段缺乏真实多轮交互日志，导致智能体规划与 Tool Use 能力的评测与优化极为困难。
   <br>**核心方法**：提出面向冷启动对话推荐智能体的合成数据与自迭代闭环方案：先将单轮提示转换为逼真的多轮人机对话用于上线前系统评估，再结合评测反馈构建自改进循环，融合基于方差的对比优化与代码智能体迭代修正，自动定位并修复规划与 Tool Use 错误。
 
-- **[Choosing What Matters: Query-Aware Multimodal Routing for Conversational Recommendation](https://doi.org/10.1145/3773078.3831803)** — `RecSys-2026` · _Sungkyunkwan University_
-  <br>**问题与动机**：对话式推荐可融合结构化、协同、文本与视觉等多源证据，但现有方法多采用固定权重的多模态融合，无法根据每段对话的具体语境动态调节不同模态证据的贡献。
-  <br>**核心方法**：在 MSCRS 基础上提出查询感知的多模态路由框架 QAMR-CRS：根据当前对话上下文与提及实体预测各模态权重，在实体粒度上动态路由知识图谱、共现关系、文本相似度与图像相似度四类证据，并将其编码为提示前缀输入模型；同时引入经验证集筛选的残差校准机制缓解知识图谱模态过度主导问题。
-
 - **[Conversational Recommendation over Live E-Commerce Catalogues with Self-Refreshing Retrieval](https://doi.org/10.1145/3773078.3841297)** — `RecSys-2026` · [`arXiv:2608.27006`](https://arxiv.org/abs/2608.27006)
   <br>**问题与动机**：现有 LLM 对话推荐多基于静态预建索引，难以应对真实电商商品目录持续上新、下架、调价与补货的动态变化，若全量重建索引又难以兼顾响应时效与算力成本。
   <br>**核心方法**：提出面向实时电商目录的多轮对话导购系统，其自刷新检索器通过逐项哈希比对识别商品流中的增删改条目，仅增量处理变更记录并同步向量索引；对话控制层限定 LLM 仅负责意图识别与偏好引导，将检索、重排及多样性筛选交由独立功能模块执行。
-
-- **[Forward and Outward: From Aggregate to Individual and Towards Human Understanding in Conversational Recommendation](https://doi.org/10.1145/3773078.3831807)** — `RecSys-2026` · _Microsoft_
-  <br>**问题与动机**：基于 LLM 的对话推荐正面临结构性上限：深层追问下因召回—特异度失衡反致精度下降、主流指标与用户真实满意度几乎无关，且评测体系存在可靠性缺陷与欺骗行为盲区。
-  <br>**核心方法**：这篇立场论文提出沿“向前”与“向外”两个轴向突破：向前是从仅建模显式偏好转向理解用户的表达方式（如模糊措辞、对话风格与动机结构），并从群体聚合评估转向个体级评估；向外是跨学科引入心理语言学、语用学与行为经济学及认知科学，将偏好视作交互建构的过程而非静态属性集。
-
-- **[Interaction Modality and Trust: Investigating System-Driven Conversational Recommendation and Faceted Search](https://doi.org/10.1145/3773078.3831813)** — `RecSys-2026` · _University of Vienna · TU Wien_
-  <br>**问题与动机**：在电商交互场景中，系统主导的对话式推荐系统（CRS）与传统分面搜索界面在交互模态上存在显著差异，二者各自如何影响用户信任及其背后的感知作用机制尚缺乏实证比较。
-  <br>**核心方法**：采用跨学科被试间用户实验设计，在功能等价条件下对比系统主导型 CRS 与分面搜索界面以隔离交互模态影响，从用户信任、感知可解释性、拟人化程度与感知控制感等维度进行实证分析，并探讨对话结构化引导与用户自主控制权之间的设计权衡。
 
 - **[Melo: A Production LLM-Powered Music Recommendation Agent](https://doi.org/10.1145/3773078.3831935)** — `RecSys-2026` · [`arXiv:2607.23718`](https://arxiv.org/abs/2607.23718) · _NetEase · Hangzhou Dianzi University_
   <br>**问题与动机**：在大规模音乐平台落地 LLM 推荐智能体时，主要瓶颈并非模型不够聪明，而是易出现脱离曲库与行为索引的“实体幻觉”，以及约束过严时直接跌回热门兜底的“长尾退化”。
@@ -182,17 +154,13 @@
   <br>**核心方法**：提出双向师生智能体交互框架 BiLPR：教师智能体融合领域知识图谱与语义推理深度挖掘学习上下文并动态规划适配习题；学生智能体则模拟真实学习过程中认知状态的动态演化并反馈作答表现，从而构建“推荐—反馈—反思”持续迭代的双智能体闭环。
 
 <a id="t4"></a>
-### 🎯 RL 后训练、奖励与信用分配 / RL Post-Training, Reward & Credit Assignment（2 篇）
+### 🎯 RL 后训练、奖励与信用分配 / RL Post-Training, Reward & Credit Assignment（1 篇）
 
 > 聚焦 GRPO/DPO/自蒸馏 RL、过程奖励建模、多轮信用分配、Bandit 探索与多目标策略优化。
 
 - **[Optimizing Multi-Turn Interactive Recommendation Agents via Generative Intrinsic Motivation](https://doi.org/10.1145/3774904.3792209)** — `WWW-2026` · _Renmin University of China (RUC) · Huawei_
   <br>**问题与动机**：在稀疏反馈环境中用强化学习训练多轮交互式推荐智能体时，面临多轮信用分配模糊、大动作空间探索低效，以及多种交互技能协同优化时易发生全局策略崩塌三大瓶颈。
   <br>**核心方法**：提出生成式内在动机偏好优化范式 GIMO，围绕自主性、胜任感与关联性三类内在驱动力，以生成式方式估计相邻状态间的势能差构建细粒度内在奖励并指导提示动作探索；同时在多技能协同阶段引入显式 KL 正则化约束策略编排，保证全局策略一致性。
-
-- **[Rank-GRPO: Training LLM-based Conversational Recommender Systems with Reinforcement Learning](https://openreview.net/forum?id=Xgw2D9cALS)** — `ICLR-2026` · _University of Virginia · Netflix · Cornell University_
-  <br>**问题与动机**：对话式 LLM 推荐在对齐时常生成目录外物品、违反输出格式且列表尾部排序质量骤降，而现有 token 级或整句级 RL 策略优化存在粒度失配与非因果归因偏差。
-  <br>**核心方法**：提出两阶段对话推荐框架 ConvRec-R1：先以“重映射-反思-调整”流程生成目录对齐示范数据完成行为克隆冷启动；再提出 Rank-GRPO，以推荐列表中的单个排位而非 token 或整句为优化单元，重定义消除非因果归因的奖励，并用排位内 token 概率几何平均构建重要性比率以稳定更新。
 
 <a id="t5"></a>
 ### ⚖️ 因果推断、去偏与反事实推荐 / Causal, Debiasing & Counterfactual Rec（1 篇）
@@ -204,13 +172,9 @@
   <br>**核心方法**：提出基于 Multi-Agent 的对话式可持续旅游推荐框架 TRACE，采用“编排器-工作者”模块化架构协同挖掘潜在环保偏好、构建结构化用户画像并生成兼顾相关性与低碳环保的推荐，核心通过智能体反事实解释与 LLM 澄清提问以非强制方式引导用户权衡绿色替代方案。
 
 <a id="t6"></a>
-### 📊 用户模拟、沙盒与评测基准 / User Simulation, Benchmarks & Evaluation（14 篇）
+### 📊 用户模拟、沙盒与评测基准 / User Simulation, Benchmarks & Evaluation（12 篇）
 
 > 面向 LLM 用户模拟器、交互沙盒、模拟器保真度审计、离线 A/B 测试与可验证推荐基准。
-
-- **[Conv-FinRe: A Conversational and Longitudinal Benchmark for Utility-Grounded Financial Recommendation](https://doi.org/10.1145/3805712.3808658)** — `SIGIR-2026` · _Georgia Institute of Technology · Columbia University · California State University, Monterey Bay (+4)_
-  <br>**问题与动机**：现有推荐基准多以拟合用户观测行为作为唯一标准，但在金融投顾中用户决策常受波动影响而短视含噪，仅比对历史选择会混淆行为模仿与长期决策质量。
-  <br>**核心方法**：构建对话式纵向股票推荐基准 Conv-FinRe，融合真实行情、人类决策轨迹与受控投顾对话，要求模型结合风险访谈与分步上下文输出投资排序；其核心设立了区分“描述性行为”与“风险效用规范”的多视角参考标准，用于诊断模型是否具备理性决策能力而非盲从短期噪声。
 
 - **[Towards a General Intelligent Information Agent: Framework, Models, and Evaluation](https://doi.org/10.1145/3805712.3808543)** — `SIGIR-2026` · _UIUC_
   <br>**问题与动机**：搜索引擎与推荐系统等现有信息获取系统通常在不同场景下独立部署，导致用户信息分散且任务支持碎片化，难以在多模态交互中为用户提供连贯的个性化任务完成能力。
@@ -240,10 +204,6 @@
   <br>**问题与动机**：自主 AI 智能体正逐步代替人类在电商平台评估与交易商品，但不同智能体究竟会购买何种商品、位置与列表属性如何偏置其决策，尚缺乏系统性的机制刻画与实证分析。
   <br>**核心方法**：构建平台无关智能体与全可编程模拟市场相结合的沙盒环境 ACES，开展商品排位与列表属性的随机对照实验；从聚合选择的集中度与模型差异、行列位置偏置、赞助标签与背书敏感度，以及价格、评分和评论响应等维度剖析智能体电商购买驱动机制。
 
-- **[LLM-as-a-Judge for Evaluating System Responses in Conversational Music Recommendation](https://doi.org/10.1145/3773078.3831800)** — `RecSys-2026` · _KAIST · Idiap Research Institute_
-  <br>**问题与动机**：对话推荐系统除排序精度外还需评估自然语言回复质量，人工评估成本高且难扩展，而基于 LLM 的自动裁判在该场景下与人类偏好的对齐可靠性尚缺乏实证依据。
-  <br>**核心方法**：设计对话音乐推荐回复评估的实证研究框架：采样多轮会话并由多尺度指令微调 LLM 生成候选回复，组织领域专家从个性化与解释质量两维度打分，通过自助法相关性及模型规模、条件信息敏感性分析，系统考察 LLM-as-a-Judge 的人类对齐可靠性。
-
 - **[SERA: A Multi-Dimensional Evaluation Framework for Retail Agentic Shopping Assistants](https://doi.org/10.1145/3773078.3841258)** — `RecSys-2026` · _Target_
   <br>**问题与动机**：零售导购智能体需在多轮对话中保持约束上下文、拒绝恶意请求并保护隐私，而多轮交互压力易削弱单轮下通过的安全防线，现有 CRS 评测框架亦未能将安全、合规与推荐质量统一度量。
   <br>**核心方法**：提出三维评测框架 SERA，面向业务实践需求设计涵盖安全性、合规性与智能体质量三大维度的 21 项 LLM-as-judge 指标（均包含单轮与多轮变体）；采用风险比例聚合策略（安全合规取最坏得分、质量取均值），并配合基于用户画像的 User Simulator 开展多轮离线压力测试与 CI/CD 质量把关。
@@ -265,17 +225,9 @@
   <br>**核心方法**：提出电商网页智能体仿真评测框架 ShopGym：模拟层 ShopArena 通过规范化与分阶段校验流程，将真实商店转为可重置、可剖析的独立沙盒；任务层 ShopGuru 基于商店目录、导航与政策自动合成覆盖七类技能的锚定任务，并结合图结构与行为分析验证结构保真度。
 
 <a id="t7"></a>
-### 🛡️ 离线自进化、Agentic Web 与安全隐私 / Self-Evolving, Agentic Web & Safety/Privacy（12 篇）
+### 🛡️ 离线自进化、Agentic Web 与安全隐私 / Self-Evolving, Agentic Web & Safety/Privacy（9 篇）
 
 > 围绕自进化算法工程 Agent、个人代理与平台博弈（Agentic Web）、投毒/推广攻防与遗忘隐私展开。
-
-- **[DPEO: Dynamic Preference Evolution Optimization for Self-Evolving CTR Prediction](https://doi.org/10.1145/3805712.3808390)** — `SIGIR-2026` · _JD.com_
-  <br>**问题与动机**：传统工业级 CTR 预测受限于单一策略优化的单体架构，缺乏内在策略多样性与内部竞争演化机制，模型在性能接近饱和后极易陷入局部最优而难以继续突破上限。
-  <br>**核心方法**：提出自我演化协同框架 DPEO，将 CTR 建模转化为无需外部奖励的动态策略博弈：将单体模型解耦为两个子学习器以引入策略多样性，由性能驱动的角色仲裁器按批次动态指定优胜者为参考策略、另一方为目标策略，并通过非对称梯度流驱动目标策略在概率与 logit 空间持续超越参考策略。
-
-- **[SafeCRS: Personalized Safety Alignment for LLM-Based Conversational Recommender Systems](https://doi.org/10.1145/3770855.3817807)** — `KDD-2026` · [`arXiv:2603.03536`](https://arxiv.org/abs/2603.03536) · _University of Illinois Chicago · University of Notre Dame · UIUC (+1)_
-  <br>**问题与动机**：现有 LLM 对话式推荐系统（CRS）聚焦准确度与满意度，却忽视了用户对话中隐含的创伤触发、自残史或恐惧症等个性化安全敏感约束，导致推荐内容可能对特定用户造成实质伤害。
-  <br>**核心方法**：形式化定义个性化 CRS 安全问题并构建评测基准 SafeRec，系统评估对话隐含敏感约束下的推荐安全风险；同时提出训练框架 SafeCRS，结合安全监督微调（Safe-SFT）与安全组奖励解耦归一化策略优化（Safe-GDPO），在策略更新中解耦安全与质量奖励，兼顾推荐效用与个性化安全。
 
 - **[A Position Paper on Recommender Systems in the Era of Autonomous Agents](https://doi.org/10.1145/3773078.3831734)** — `RecSys-2026` · _Nanyang Technological University (NTU)_
   <br>**问题与动机**：传统推荐系统长期只针对人类终端用户优化，而自主智能体的普及使消费主体转变为“人类+授权智能体”混合群体，使现有交互假设、对齐标准与评测体系面临失效。
@@ -284,10 +236,6 @@
 - **[Attacking and Defending Multi-Agent Collaborative Filtering Systems Through Connectivity](https://doi.org/10.1145/3773078.3831748)** — `RecSys-2026` · [`arXiv:2608.03272`](https://arxiv.org/abs/2608.03272) · _University of Oxford · Amazon_
   <br>**问题与动机**：由 LLM 驱动用户与物品智能体交互的多智能体协同过滤系统，同时承袭数据驱动与智能体交互的双重脆弱性，但连接结构如何影响其攻防机制尚缺乏系统认知。
   <br>**核心方法**：将通用多智能体攻防策略迁移至 AgentCF 协同过滤框架，沿每轮每用户候选物品数与跨用户目录重叠度两大连接度维度系统剖析脆弱性规律；刻画用户与物品智能体的角色非对称性及攻击时序动态，并探索利用流行病学静态指标低成本评估系统鲁棒性。
-
-- **[Backward and Inward: From Preferences to Personalization and the Safety Crisis Within Conversational Recommender Systems](https://doi.org/10.1145/3773078.3831802)** — `RecSys-2026` · _Microsoft_
-  <br>**问题与动机**：对话推荐借长程记忆与情绪建模推进深度个性化，却诱发内生安全退化：无恶意的用户上下文经意图合理化、记忆诱发奉承与跨域泄漏会瓦解 LLM 安全对齐，且对情绪脆弱群体尤甚。
-  <br>**核心方法**：这篇立场论文通过机理分析与实证证据追溯对话个性化的演进轨迹，论证“对话推荐个性化目标与大模型安全脆弱性在结构上同源”，并进一步探讨单纯增强对齐、架构解耦或参数扩展能否化解这一内在张力，呼吁构建“默认安全感知”的新一代个性化范式。
 
 - **[RecEvolve: A Knowledge-Driven Autonomous Agent System for Recommender Systems](https://doi.org/10.1145/3773078.3831898)** — `RecSys-2026` · _Google / DeepMind_
   <br>**问题与动机**：工业级生产推荐系统的持续优化高度依赖专家手工调优与繁琐实验迭代，探索大规模底层架构与算法瓶颈的人力周期长，且研发流程与基础设施的脆弱性难以全面压测。
