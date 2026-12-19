@@ -12,6 +12,8 @@
 
 ## 📚 分会议与分轨论文列表
 
+👉 **一页合体总览**：[🌟 **所有顶会合体总览（409 篇：2026 六大顶会 + ICLR 2027 高分）**](./conferences/all-conferences.md) · [🤖 **全三轨 `Core-Agent` 合体总览（204 篇：顶会 + ICLR'27 + arXiv）**](./topics/all-core-agent.md)
+
 ### Track 1 · 2026 六大顶会正式录用
 
 | 顶会 | 官方全量录用 | 实测 RecSys | **Core-Agent** | Adjacent-Rec | 论文列表 | 数据源 |
@@ -22,7 +24,7 @@
 | [RecSys 2026](https://recsys.acm.org/recsys26/) | 284 | 271 | **25** | 86 | [查看 (111)](./conferences/recsys-2026.md) | OpenAlex (`S7407086088`) |
 | [ICLR 2026](https://iclr.cc/virtual/2026/papers.html) | 5,691 | 22 | **2** | 5 | [查看 (7)](./conferences/iclr-2026.md) | `iclr.cc` + PaperCopilot |
 | [NeurIPS 2026](https://neurips.cc/virtual/2026/papers.html) | 9,273 | 52 | **6** | 18 | [查看 (24)](./conferences/neurips-2026.md) | `neurips.cc` + PaperCopilot |
-| **六会合计** | **18,369** | **851** | **63** | **305** | [Core-Agent 全集](./topics/core-agent-conf-2026.md) · [Adjacent 伴生库](./topics/adjacent-rec-conf-2026.md) | 官方论文集 / 会议虚拟站 |
+| **六会合计** | **18,369** | **851** | **63** | **305** | [**所有会议合体 (409)**](./conferences/all-conferences.md) · [Core-Agent (63)](./topics/core-agent-conf-2026.md) · [Adjacent (305)](./topics/adjacent-rec-conf-2026.md) | 官方论文集 / 会议虚拟站 |
 
 ### Track 2 & Track 3 · ICLR 2027 高分在审与 arXiv 2026 大组雷达
 
