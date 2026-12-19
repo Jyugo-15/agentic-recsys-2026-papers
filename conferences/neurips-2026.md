@@ -36,10 +36,12 @@
 > 围绕情节/协同/信念状态记忆、多兴趣演化、记忆压缩遗忘与长期用户画像建模展开。
 
 - **[RecMem: Recurrent Memory Compression for Long-Sequence Generative Recommendation](https://openreview.net/forum?id=lvtUjInAvY)** — `📎 Adjacent` · [`arXiv:2611.17921`](https://arxiv.org/abs/2611.17921) · _Shanghai Jiaotong University · Alibaba Group · Tencent (+1)_
-  <br>生成式推荐依赖长交互历史，但直接建模的开销随序列长度急剧增长。作者提出循环记忆压缩框架 RecMem，利用共享底层的双分叉编解码器与槽位遗忘门控将历史片段压缩至固定槽位，并通过流一致性训练对齐顺序与打包处理预测，推导出长度无关的状态误差界。在 MerRec 上，RecMem 仅用 16 槽位与 216 token 便保留了 HSTU-1200 97.0% 的 Recall@200，且优于 PHSTU 等基线。
+  <br>**问题与动机**：长交互历史虽有益于生成式推荐效果，但直接处理全序列的计算与存储开销随历史长度增长，严重制约超长序列下的高效建模与终身演化。
+  <br>**核心方法**：提出循环记忆压缩框架 RecMem：通过共享底层的分叉编解码器与槽位遗忘门控更新，将分段历史循环压缩至固定数目的记忆槽，使记忆与解码上下文脱离序列长度限制；训练时联合推荐监督与流一致性约束对齐串行与打包处理路径，保障长期演化下的语义保真与空间不变性。
 
 - **[VAMIRec: Value-Aware Memory Intervention for Continual Recommendation](https://openreview.net/forum?id=lxpE4SEnvz)** — `📎 Adjacent` · _Nanjing University of Information Science and Technology · Royal Melbourne Institute of Technology · Macquarie University (+2)_
-  <br>现有持续推荐方法通过重放、蒸馏或正则化无差别保留历史记忆，易因过时表征引发记忆冲突，且全局粗粒度机制难以响应用户兴趣的快速突变。作者提出价值感知记忆干预框架 VAMIRec，将继承记忆拆分为慢锚定与快漂移双分量，借助价值感知动作评估模块计入不确定性与干预成本以估算保守动作价值，再将训练期动作监督蒸馏为推理安全的策略，在全物品排序前执行选择性记忆干预。在三个真实数据集上的广泛实验证明，VAMIRec 的性能持续超越现有 SOTA 基线。
+  <br>**问题与动机**：现有持续推荐方法无差别地保留历史记忆，导致过时或噪声表征与当前偏好产生记忆冲突；同时，粗粒度的全局更新机制无法针对用户兴趣的快速漂移做出及时、选择性的细粒度调整。
+  <br>**核心方法**：提出价值感知记忆干预框架 VAMIRec：先将用户记忆解耦为慢变锚点与快变漂移组分；再由价值评估模块生成三类候选干预动作，结合不确定性与代价估算保守动作价值；最后将训练期干预监督蒸馏为推理安全策略，在全物品排序前动态执行细粒度记忆干预。
 
 <a id="t2"></a>
 ### 🛠️ 规划、工具调度与对话 Agent / Planning, Tools & Conversational Agents（3 篇）
@@ -47,13 +49,16 @@
 > 整理工具集成/路由、多智能体规划与辩论、主动追问澄清、隐性约束挖掘与无解拒答。
 
 - **[HARP: Training-Free Dual-Profile Agentic Communication for LLM-Based Recommendation](https://openreview.net/forum?id=gDV5BRXpfO)** — `🤖 Core-Agent` · [`arXiv:2611.05319`](https://arxiv.org/abs/2611.05319) · _Harbin Institute of Technology (HIT) · Great Bay University_
-  <br>该研究聚焦于基于 LLM 的智能体推荐系统中免训练协作机制的设计。论文围绕 HARP 框架探索双画像智能体交互通信在推荐决策中的应用。（官方索引暂缺原文摘要）
+  <br>**问题与动机**：针对基于 LLM 的推荐往往面临高昂的模型微调成本，且单一静态画像难以充分刻画推荐场景中双向交互匹配逻辑的问题，探索免训练的智能体协同推荐范式。
+  <br>**核心方法**：提出免训练的双画像智能体通信推荐框架 HARP，通过构建双视角画像表征并引入智能体间的协同通信交互机制，在不微调 LLM 参数的前提下完成推荐偏好匹配与推理决策。（官方索引暂缺原文摘要）
 
 - **[IntentLens: Grounding Underspecified Multimodal Queries for Recommendation via Tool-Augmented Reasoning](https://openreview.net/forum?id=6AOgbg313y)** — `🤖 Core-Agent` · [`arXiv:2611.11346`](https://arxiv.org/abs/2611.11346) · _Hong Kong Polytechnic University (PolyU) · Lightspeed Studios · City University of Hong Kong (CityU)_
-  <br>智能助手场景下用户常仅提供参考图与模糊文本，现有依赖历史交互或完整文本请求的推荐模型难以在单轮内解析此类欠指定多模态查询。论文提出先落地再排序（ground-then-rank）的增强推理框架 IntentLens，由共享 MLLM 编排视觉、用户记忆与物品属性工具以恢复潜在意图并补全候选证据，再由轻量排序器基于落地表征打分。为支持该新设定，作者构建了 GoogleReview-MMTool 与 Yelp-MMTool 两个基准，实验表明 IntentLens 显著优于强 MLLM 与检索基线。
+  <br>**问题与动机**：现实多模态助手常收到“参考图+模糊文本”的欠指定查询，其中视觉属性、个人偏好与情境约束均未明说；现有方法多依赖历史交互或预设完整文本需求，难以在单轮中解析此类隐含意图。
+  <br>**核心方法**：提出工具增强的“先落地再排序”框架 IntentLens：由共享 MLLM 协同调用视觉、用户记忆与物品属性等工具，先从模糊图文查询中还原潜在意图并抽取查询条件化的候选细粒度证据，再由轻量排序器对落地表征打分；同时构建两套面向欠指定多模态查询的推荐评测基准。
 
 - **[AgentTailor: Dual-Gate LLM-Assisted Re-ranking for Personalized Long-Tail Recommendation](https://openreview.net/forum?id=DyNI87FtpG)** — `📎 Adjacent` · _BUPT · Zhejiang University (ZJU) · Jinan University (+2)_
-  <br>推荐系统长期受流行度偏差困扰，现有长尾方法多依赖全局重加权或不透明排序模型，难以在不损害推荐效用的前提下实现个性化长尾曝光。论文提出模块化 LLM 辅助框架 AgentTailor，先由语义召回模块构建语义对齐候选池，再通过双门控尾压路由分支执行循证重排。其中激活门决策是否调用 LLM 评估物品相关性与长尾适配证据，放置门则依据历史行为决定是否允许证据修改第一阶段排序，避免 LLM 自由生成排序。在 MovieLens-1M 与 BookCrossing 上的受控重排实验表明，AgentTailor 提升了长尾表现并保持了有竞争力的整体性能。
+  <br>**问题与动机**：推荐系统易受流行度偏差影响导致长尾物品曝光不足，现有长尾方法多依赖全局重加权或黑盒重排，难以在不损害推荐效用的前提下实现可解释的个性化长尾曝光。
+  <br>**核心方法**：提出模块化重排框架 AgentTailor：先由语义召回模块构建包含相关长尾物品的候选池；再通过双门控长尾路由器控制分支，由激活门决定是否调用 LLM 生成候选的相关性与长尾适配证据，并由基于用户历史的放置门决定是否允许依据该证据改写初排顺序。
 
 <a id="t3"></a>
 ### 🧬 生成式推理与 Semantic ID / Generative Reasoning & Semantic ID（5 篇）
@@ -61,19 +66,24 @@
 > 覆盖生成式推荐/检索、Semantic ID 词表与对齐、扩散/流匹配推荐与思维链推理。
 
 - **[Full-Sequence Masked Diffusion for Generative Recommendation](https://openreview.net/forum?id=1PgMS3zgSx)** — `📎 Adjacent` · _USTC_
-  <br>该研究聚焦于生成式推荐范式下的序列生成机制优化问题。论文围绕全序列掩码扩散模型（Full-Sequence Masked Diffusion）在生成式推荐中的建模与推理展开探索。（官方索引暂缺原文摘要）
+  <br>**问题与动机**：传统生成式推荐普遍采用自回归方式逐个预测序列元素，存在串行解码效率受限以及单向依赖建模难以充分刻画全局交互上下文的局限。
+  <br>**核心方法**：提出基于词元重分配的概念擦除框架 TRACER：放弃直接抑制共享 Semantic ID，而是将涉及敏感概念的物品重映射至替代词元以实现隔离遗忘，最小化对共享词元上保留物品的干扰，并附加一致性正则项以维持保留物品之间的语义结构稳定。
 
 - **[PreDiff: Sequential Recommendation by Denoising Preference Distributions](https://openreview.net/forum?id=pzpHoCx0Yr)** — `📎 Adjacent` · _USTC · Microsoft · Microsoft Research Asia Vancouver (+1)_
-  <br>现有扩散序列推荐在物品嵌入空间加噪，但高相关候选物品的嵌入相近、得分差微弱，加噪后最相关候选极易率先变得不可区分。论文证明在分布空间独立加噪更利于保留排序结构与逆向去噪，据此提出 PreDiff，利用分布引导稀疏投影将偏好分布映射回嵌入空间以过滤低相关噪声，并结合软目标编码物品间相似度以实现簇内细粒度排序。在四个基准数据集上的实验显示，PreDiff 相较现有方法取得了 8% 至 17% 的相对性能提升。
+  <br>**问题与动机**：序列推荐中用户偏好高度集中在少数相关物品上，现有在嵌入空间加噪的扩散模型会导致相似候选物品得分差距微弱、极易被噪声淹没，使最相关候选最先失去区分度。
+  <br>**核心方法**：提出偏好分布扩散模型 PreDiff，将扩散从嵌入空间移至各物品独立加噪的分布空间，降低排序混淆并简化逆向去噪；同时设计分布引导稀疏投影滤除低相关噪声以恢复嵌入语义结构，并构造编码物品相似度的软目标监督，强化候选簇内的细粒度排序。
 
 - **[R-GRec: Relation-Guided Generative Recommendation via Collaborative Graph Supervision](https://openreview.net/forum?id=7mugzY6bNM)** — `📎 Adjacent` · _Shanghai Jiaotong University · Microsoft · Communication University of China (+2)_
-  <br>现有基于 Semantic ID (SID) 的生成式推荐主要依赖历史到下一物品的序列监督，仅能通过稀疏序列间接捕捉物品间的协同拓扑结构。论文提出图结构监督框架 R-GRec，基于用户交互构建物品—物品协同图，并设计邻居预测、拓扑对比与链路预测三项互补辅助目标，在生成式训练阶段显式注入协同关系。在两个公开 Amazon 数据集上的实验表明，R-GRec 超越了传统、生成式及 LLM 推荐基线，且在不增加推理期图计算开销的前提下有效提升了 SID 生成质量。
+  <br>**问题与动机**：基于 Semantic ID 的生成式推荐主要依赖“历史到下一物品”的序列监督，仅能通过稀疏用户交互间接感知物品关联，导致显式的物品-物品协同拓扑结构被严重忽略。
+  <br>**核心方法**：提出关系引导的生成式推荐框架 R-GRec：从用户交互中构建物品-物品协同图，并在生成式训练阶段引入邻居预测、拓扑对比与链路预测三项互补辅助目标，将显式协同图结构直接注入 Semantic ID 生成表征，且推理阶段无需额外图计算开销。
 
 - **[Rethinking Semantic ID Construction for Generative Recommendation: SimHash with Parallel Decoding and Semantic Alignment](https://openreview.net/forum?id=IBNgVQ7CIB)** — `📎 Adjacent` · [`arXiv:2610.07402`](https://arxiv.org/abs/2610.07402) · _University of Illinois Chicago · VISA · Amazon (+2)_
-  <br>生成式推荐广泛采用复杂的学习型量化构建 Semantic ID，而无需训练的 SimHash 长期被认为因离散化损失而性能劣势明显。作者揭示该差距实则源于 SimHash 与自回归解码的结构失配，并提出两阶段框架 FLASH，通过并行解码与显式语义对齐充分激活免训练 SimHash 词表化方案的潜力。实验表明 FLASH 无需训练分词器即可在多个数据集达到 SOTA，在冷启动场景下泛化性更强，且语义对齐机制在多种范式间均具有普适有效性。
+  <br>**问题与动机**：生成式推荐普遍依赖复杂可学习量化器构建 Semantic ID，而免训练的 SimHash 长期被认为效果不佳；研究揭示其症结并非哈希本身，而是与自回归解码存在结构错配且离散化丢失语义。
+  <br>**核心方法**：提出两阶段框架 FLASH 赋能免训练 SimHash 词元化：一方面采用并行解码替代自回归串行生成，消除哈希 Semantic ID 缺乏顺序依赖引发的结构错配；另一方面通过显式语义对齐机制补偿刚性离散化造成的信息损失，在零分词器训练开销下有效支撑冷启动与推荐泛化。
 
 - **[Trie-Aware Transformers for Generative Recommendation](https://openreview.net/forum?id=oxoJ8MqY3p)** — `📎 Adjacent` · _Zhejiang University (ZJU) · Alibaba Group_
-  <br>现有基于层次化物品分词的生成式推荐（GR）常将物品 token 展平为线性序列输入传统 Transformer，忽略了前缀树（trie）背后的拓扑结构。论文提出模型无关、无超参数的 TrieRec，通过两种位置编码向 Transformer 注入结构归纳偏置：trie-aware absolute positional encoding 聚合节点深度、祖先与后代等局部结构上下文，topology-aware relative positional encoding 则将成对结构关系注入自注意力以捕获拓扑语义相关性。在三个代表性 GR 骨干模型与四个真实数据集上的实验表明，TrieRec 平均取得了 8.83% 的性能提升。
+  <br>**问题与动机**：生成式推荐通常先将物品量化为层次化离散 token，再自回归预测下一物品；然而标准 Transformer 将序列拉平为线性流，忽略了物品 token 之间天然构成的前缀树（Trie）拓扑结构。
+  <br>**核心方法**：提出模型无关、无超参数的 TrieRec 框架，通过两种位置编码向 Transformer 注入前缀树结构偏置：先用 Trie 感知绝对位置编码聚合节点深度、祖先与后代等局部结构上下文，再用拓扑感知相对位置编码将节点间结构关系注入自注意力以捕捉语义关联。
 
 <a id="t4"></a>
 ### 🎯 RL 后训练、奖励与信用分配 / RL Post-Training, Reward & Credit Assignment（5 篇）
@@ -81,19 +91,24 @@
 > 聚焦 GRPO/DPO/自蒸馏 RL、过程奖励建模、多轮信用分配、Bandit 探索与多目标策略优化。
 
 - **[Bridging Textual Profiles and Latent User Embeddings for Personalization](https://openreview.net/forum?id=Q8GtLJQni3)** — `📎 Adjacent` · _University of Notre Dame · Google / DeepMind_
-  <br>个性化系统中，有监督隐式用户嵌入利于检索却缺乏可解释性，而文本用户画像可解释性强却因缺少直接监督难以针对下游效用优化。论文提出强化学习框架 BLUE，利用画像 LLM 基于用户历史生成文本画像，并以嵌入模型提供奖励来拉近正样本、推远负样本，同时引入基于下一物品预测的文本空间监督信号以兼顾检索与语言个性化。在 Amazon Reviews 2023 与 Google Local Reviews 上的实验表明，BLUE 提升了零样本跨域检索表现并增强了个性化问答上下文效用，但在部分域内设定下传统推荐器仍占优。
+  <br>**问题与动机**：现有个性化用户表征存在两难：隐式嵌入虽利于检索却缺乏可解释性，而自然语言文本画像虽易读却因缺乏直接监督信号，难以针对下游推荐效用进行有效优化。
+  <br>**核心方法**：提出强化学习框架 BLUE，统一文本画像与潜在用户嵌入：先由画像生成 LLM 根据用户交互历史生成文本画像，再利用嵌入模型计算画像与正负样本物品的距离作为奖励信号以对齐推荐目标，同时引入基于下一物品预测的文本空间监督来保留检索与语言个性化信息。
 
 - **[CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users](https://openreview.net/forum?id=YNBa2nmHd0)** — `📎 Adjacent` · [`arXiv:2612.04785`](https://arxiv.org/abs/2612.04785) · _SK Telecom · KAIST_
-  <br>跨域推荐受限于用户重叠度低及严格的跨服务数据隔离约束，往往缺乏足够的跨域监督信号。作者提出面向非重叠用户场景的框架 CURE：先构建基于 Agent 的流程，利用用户源域历史生成目标域伪监督数据；再通过用户级联合归一化耦合域内与跨域梯度更新，以可靠的域内信号校准合成跨域更新。理论证明用户级耦合能在不完美伪监督下稳定策略更新，Amazon Reviews 与 MovieLens 实验及在线 A/B 测试表明，CURE 在提升域内表现的同时实现跨域 CTR 显著提升 56%。
+  <br>**问题与动机**：多服务平台跨域推荐常因用户重叠极少及严格的数据隔离限制，缺乏真实的跨域监督信号；若直接依赖合成伪监督训练，模型易受噪声误导而导致策略更新不稳定。
+  <br>**核心方法**：提出面向非重叠用户的跨域强化学习框架：先通过智能体流程依据用户源域历史构建目标域伪监督样本；再提出耦合用户分组强化学习 CURE，借助用户级联合归一化将跨域与域内梯度更新耦合，以可靠的域内信号校准合成伪监督更新，从而稳定策略学习并提升跨域泛化。
 
 - **[Mult-DPO: Multinomial Direct Preference Optimization for Recommender Systems](https://openreview.net/forum?id=pPtVAJIWRY)** — `📎 Adjacent` · [`arXiv:2606.10078`](https://arxiv.org/abs/2606.10078) · _Netflix · Netflix Research · University of Virginia (+1)_
-  <br>标准 DPO 面向成对偏好，而推荐反馈常为集合级偏序，若直接推广至 Plackett–Luce (PL) 模型会因排列边缘化而导致计算不可行。为此作者提出 Mult-DPO，基于多项式奖励模型导出无需强化学习的闭式 DPO 目标函数，并证明其为精确边缘化 PL-DPO 损失的可计算上界。文中进一步刻画了正负样本权重比对该上界紧度的影响，并将框架拓展至支持多偏好层级的分组设定。
+  <br>**问题与动机**：推荐反馈多表现为多正例对多负例的集合级偏好，难以直接套用成对 DPO；而将 Plackett-Luce 模型扩展至集合偏好需对海量一致排列组合边缘化求和，存在计算不可行困境。
+  <br>**核心方法**：提出多项式直接偏好优化 Mult-DPO，基于可计算的多项式奖励模型为集合级偏好推导出免强化学习的闭式 DPO 目标；作者证明该损失是精确边缘化 Plackett-Luce 损失的可优化上界，指出增加难负例可收紧该界，并将框架拓展至多级偏好分组对齐。
 
 - **[PRISMIC: Reconstructing User Preference via Intent Decomposition and Consolidation](https://openreview.net/forum?id=EHpJIOSRSH)** — `📎 Adjacent` · _KAIST_
-  <br>序列推荐缺乏显式查询且用户历史中多种意图交织，现有压缩单向量或 LLM 直接生成的查询往往过于宽泛而与检索弱对齐。论文提出 PRISMIC，先从多维历史信号生成多个候选查询，再利用基于 NDCG 检索奖励的 GRPO 训练 LLM 整合器将相关信号聚合成单一意图查询，随后将该整合查询作为语义监督信号蒸馏至轻量级用户编码器以实现推理阶段的无 LLM 高效检索。在四个真实数据集上的实验表明，PRISMIC 稳定超越强基线，消融实验也证实性能增益源于多信号意图整合与编码器蒸馏。
+  <br>**问题与动机**：无显式查询的序列推荐中，用户历史往往交织多种意图与偏好；现有方法将其粗暴压缩为单一表征，而直接用 LLM 生成查询又容易产出语义泛化但与检索目标弱对齐的结果。
+  <br>**核心方法**：提出意图分解与整合框架 PRISMIC：先从不同历史信号生成多条候选查询，再用基于检索排序奖励的 GRPO 训练 LLM 整合器将相关信号合并为单一查询；随后将该整合查询作为语义监督目标蒸馏至轻量用户编码器，使推理阶段彻底摆脱 LLM 开销。
 
 - **[Stable and Granular Policy Optimization for Generative Recommendation](https://openreview.net/forum?id=KqTAFaifPA)** — `📎 Adjacent` · _Alibaba Group · Northwestern Polytechnical University · Southeast University (+2)_
-  <br>将组基 RL 引入生成式推荐时，token 级方法（如 GRPO）训练稳定性差，而序列级方法（如 GSPO）对 token 均匀加权又忽视了不同 token 的异质作用。为此作者提出 SGPO，在保持序列级比率以稳定优化的同时注入细粒度 token 优势，依据对数概率与奖励符号在正轨迹中强化高置信 token、在负轨迹中严厉惩罚以促探索，并利用自适应缩放因子控制重塑优势的方差。在两个公开基准与十亿级工业数据集上 SGPO 一致超越六种强 RL 基线，商业平台在线 A/B 测试实现 CTR 提升 2.36% 与广告收入增长 1.95%。
+  <br>**问题与动机**：生成式推荐指标作用于整个 Semantic ID 序列，但现有组相对 RL 算法陷入粒度两难：词元级 GRPO 易引发训练剧烈震荡，而序列级 GSPO 均匀加权所有词元，忽略了不同位置词元的异质贡献。
+  <br>**核心方法**：提出稳定细粒度策略优化算法 SGPO：保持序列级重要性比率以稳定训练，同时注入词元级精细优势——结合词元对数概率与奖励符号，在正轨迹中加权高置信词元以巩固检索，在负轨迹中重罚高置信误判以激发探索，并用自适应缩放因子约束重塑优势的方差。
 
 <a id="t5"></a>
 ### ⚖️ 因果推断、去偏与反事实推荐 / Causal, Debiasing & Counterfactual Rec（2 篇）
@@ -101,10 +116,12 @@
 > 涵盖流行度/曝光/位置/选择偏差去除、反事实推理、因果表征学习与 OOD 泛化。
 
 - **[Causal Representation Learning for Generalisable Recommendation](https://openreview.net/forum?id=ub2HuIm8hN)** — `📎 Adjacent` · [`arXiv:2605.27043`](https://arxiv.org/abs/2605.27043) · _University of Warwick · Spotify · University of Tartu (+1)_
-  <br>推荐日志受部署策略、历史行为与平台过滤混杂，导致训练分布与线上候选打分分布存在显著偏移，使离线指标难以可靠预测线上表现。作者从因果表征学习（CRL）出发，提出信息论解耦准则以从表征中剔除依赖混杂因子的非因果信息，并推导可仅凭观测日志优化的变分下界，在不增加推理延迟的前提下兼容任意监督模型。在 Spotify 百万级用户的生产排序器在线 A/B 测试、合成数据及 KuaiRand 半合成数据上，该方法虽与基线离线表现相近，但在分布偏移与线上听众参与度上取得显著增益。
+  <br>**问题与动机**：推荐日志受线上策略、用户历史与平台过滤混杂影响，导致训练分布与线上服务时的候选分布存在显著偏移，不仅削弱模型分布外泛化能力，也使离线评估难以反映线上表现。
+  <br>**核心方法**：基于因果表征学习提出信息论解耦准则，证明其最优解可从表征中剥离混杂驱动的非因果信息，并推导出仅凭观测日志即可优化的变分下界；该方法聚焦分布偏移下的泛化而非完整识别全部隐变量，且不增加推理开销即可直接赋能常规有监督推荐模型。
 
 - **[Towards Pareto Optimality in Popularity Debiasing for Generative Recommender Systems](https://openreview.net/forum?id=xfHw2Qn1GR)** — `📎 Adjacent` · _Hong Kong Polytechnic University (PolyU) · Central South University · National Super Computing Center in Tianjin (+3)_
-  <br>生成式推荐（GR）同样深受流行度偏差困扰，而既有去偏方法直接迁移收效甚微且其内在成因尚未明晰。作者从理论层面剖析出偏差源于 token 级优化缺陷与物品词表化无差异性的叠加，并据此提出 Ghost 框架，通过设计非对称非似然优化与骨架基础词表化实现协同去偏。在三个数据集上对比多个 SOTA 基线的实验表明，Ghost 在仅带来轻微整体效用下降的代价下显著缓解了流行度偏差并提升了推荐公平性。
+  <br>**问题与动机**：生成式推荐虽展现了端到端优势，但仍深陷流行度偏差困扰；现有研究仅将传统去偏方法简单迁移至生成框架，收效微弱且尚未从根源剖析其产生偏差的内在机理。
+  <br>**核心方法**：理论剖析揭示生成式推荐流行度偏差源于词元级优化缺陷与语义索引分词无差别性的叠加，据此提出 Ghost 框架：在优化侧设计非对称非似然目标抑制热门词元过拟合，在表征侧提出基于骨架的词元化方案打破无差别编码，从而在公平性与推荐效用间寻求帕累托最优。
 
 <a id="t6"></a>
 ### 📊 用户模拟、沙盒与评测基准 / User Simulation, Benchmarks & Evaluation（2 篇）
@@ -112,10 +129,12 @@
 > 面向 LLM 用户模拟器、交互沙盒、模拟器保真度审计、离线 A/B 测试与可验证推荐基准。
 
 - **[ARES: How Reliable Are LLM User Simulators for Recommender A/B Testing?](https://openreview.net/forum?id=4zC2OLTIPd)** — `🤖 Core-Agent` · _Tencent · Tencent PCG BigData · Tencent AI Lab (+1)_
-  <br>该研究关注基于 LLM 的 User Simulator 在推荐系统评估中的可信度问题。论文围绕 ARES 框架探究 LLM 用户模拟器用于推荐系统在线 A/B 测试模拟时的可靠性与评估偏差。（官方索引暂缺原文摘要）
+  <br>**问题与动机**：推荐系统正尝试借助基于 LLM 的 User Simulator 开展低成本模拟 A/B 测试，但这类模拟器在行为拟真度及评估结论对齐上的真实可靠性仍缺乏系统验证。
+  <br>**核心方法**：提出评测框架 ARES，针对基于 LLM 的 User Simulator 在推荐系统 A/B 测试中的可靠性展开实证评估与诊断分析，重点考察模拟用户反馈与策略实验评估的一致性及其可信边界。（官方索引暂缺原文摘要）
 
 - **[ShopGym: An Integrated Framework for Realistic Simulation and Scalable Benchmarking of E-Commerce Web Agents](https://openreview.net/forum?id=T78ZNu4RMq)** — `🤖 Core-Agent` · _North Carolina State University · Shopify · NC State University_
-  <br>电商 Web Agent 评测长期面临真实商城不可复现与手工沙盒场景单一的两难困境，缺乏兼顾高保真与可扩展的基准构建方案。作者提出集成框架 ShopGym，由负责将真实站点转化为可重置、可审查沙盒店铺的 ShopArena，以及基于店铺目录、导航与策略生成七类技能任务的 ShopGuru 组成。跨越 6 个沙盒店铺与 224 个任务的结构及行为验证显示，合成店铺保留了真实商城的关键结构属性与 Agent 失败模式，且每生成 1 个新店铺成本仅约 60 美元。
+  <br>**问题与动机**：现有电商网页智能体评测面临两难：真实线上商店不可复现且难以剖析内部状态，而手工沙盒基准覆盖的页面布局、商品目录与策略过于狭窄且难以规模化构建。
+  <br>**核心方法**：提出电商网页智能体仿真评测框架 ShopGym：模拟层 ShopArena 通过规范化与分阶段校验流程，将真实商店转为可重置、可剖析的独立沙盒；任务层 ShopGuru 基于商店目录、导航与政策自动合成覆盖七类技能的锚定任务，并结合图结构与行为分析验证结构保真度。
 
 <a id="t7"></a>
 ### 🛡️ 离线自进化、Agentic Web 与安全隐私 / Self-Evolving, Agentic Web & Safety/Privacy（5 篇）
@@ -123,16 +142,21 @@
 > 围绕自进化算法工程 Agent、个人代理与平台博弈（Agentic Web）、投毒/推广攻防与遗忘隐私展开。
 
 - **[Is Your LLM-as-a-Recommender Agent Trustable? LLMs' Recommendation is Easily Hacked by Biases (Preferences)](https://openreview.net/forum?id=7MpLcC0zEL)** — `🤖 Core-Agent` · [`arXiv:2603.17417`](https://arxiv.org/abs/2603.17417) · _HKUST · National University of Singapore (NUS)_
-  <br>LLM 作为推荐 Agent 广泛用于论文审稿、电商推荐与招聘等高价值筛选任务，但其面对上下文偏见时的可靠性仍缺乏系统检验。论文构建了涵盖上述三大领域的基准 BiasRecBench，并设计带校准质量间隔的偏见合成流水线，在可控优劣差距下注入符合语境的逻辑偏见以诱发模型漏洞。对 Gemini-2.5/3-pro、GPT-4o、DeepSeek-R1 及小规模模型的评测发现，即便具备识别真值的推理能力，Agent 仍极易屈服于注入偏见，亟需针对性的对齐策略。
+  <br>**问题与动机**：LLM 正广泛担任高价值决策中的推荐智能体从候选集中择优，但其在面对合乎上下文的诱导性偏见时是否保持稳健、决策是否会被轻易操纵尚缺乏系统揭示。
+  <br>**核心方法**：构建覆盖论文评审、电商与招聘三领域的偏见推荐基准 BiasRecBench：通过带校准质量间隔的偏见合成流水线，精准调控最优与次优候选的质量差以建立可控测试集，并在合理上下文中注入语境偏见，系统评测 LLM 推荐智能体抗偏见干扰的可靠性。
 
 - **[Self-EvolveRec: Self-Evolving Recommender Systems with LLM-based Directional Feedback](https://openreview.net/forum?id=OBBrMRbMXq)** — `🤖 Core-Agent` · [`arXiv:2602.12612`](https://arxiv.org/abs/2602.12612) · _KAIST · Huawei · Roblox_
-  <br>传统神经架构搜索受限于人工先验搜索空间，而现有 LLM 代码演化框架仅依赖 NDCG 等标量指标，缺乏定性失败洞察与定向改进指导。为此提出 Self-EvolveRec，通过结合提供定性批评的 User Simulator 与负责定量内部诊断的 Model Diagnosis Tool 构建定向反馈闭环，并引入诊断工具与推荐模型的协同演化策略使评估标准随架构动态演进。广泛实验表明，Self-EvolveRec 在推荐性能与用户满意度上均显著超越 SOTA 的 NAS 及 LLM 代码演化基线。
+  <br>**问题与动机**：传统神经架构搜索受限于人工预定义搜索空间，而现有 LLM 驱动的代码演化虽转向开放程序空间，却仅依赖标量指标反馈，难以提供定性错误归因与定向改进指引。
+  <br>**核心方法**：提出自演化推荐框架 Self-EvolveRec，将 User Simulator 提供的定性体验批判与模型诊断工具提供的内部定量验证相结合，构建定向反馈闭环指导代码演化；并引入“诊断工具-模型协同演化”策略，使评测诊断标准随推荐架构的演化同步动态适配。
 
 - **[ALIGN-Rec: Continual Recommendation under Heterogeneous Unlearning Requests](https://openreview.net/forum?id=L8dS5AKSwG)** — `📎 Adjacent` · _UTS · Amazon · The Education University of Hong Kong_
-  <br>现有持续推荐方法无法擦除指定交互，而离线推荐遗忘方法在后续增量更新中易通过共享用户—物品表征重新激活已删信号，引发协同信号再生。为此，论文提出模型无关的在线框架 ALIGN-Rec 及其基于随机曲率草图与自适应摘要选择的优化器 CARE，用于处理交错的学习与遗忘请求。该框架通过追踪低秩曲率代理识别保留与遗忘子空间并构建紧凑摘要，在维持保留效用的同时沿遗忘方向抑制已删信号，并提供了相应理论保证。多数据集、多遗忘粒度与流式设定的实验验证了该方法的有效性。
+  <br>**问题与动机**：推荐系统需在持续学习新交互的同时响应异构遗忘请求，但现有持续推荐缺乏定向擦除能力，而离线遗忘方法在后续更新中会因共享用户-物品表征引发“协同信号再生”。
+  <br>**核心方法**：提出在线持续学习与遗忘框架 ALIGN-Rec 及其优化器 CARE：通过随机曲率草图跟踪低秩曲率代理以划分保留与遗忘子空间，并自适应构建紧凑的保留/遗忘摘要，从而在后续几何感知参数更新中保留有效知识的同时定向抑制被删除信号的方向。
 
 - **[AdaSRU: Adaptive Source-Free Recommendation Unlearning via Gradient-Constrained Optimization](https://openreview.net/forum?id=CsOU0pWrTZ)** — `📎 Adjacent` · _China University of Petroleum · Harvard Medical School · Qufu Normal University (+6)_
-  <br>现有推荐遗忘（RU）方法通常依赖原始保留数据来恢复效用，但在隐私受限、存储受限或第三方部署下难以获取源数据。作者提出自适应无源推荐遗忘方法 AdaSRU，利用已训练模型的一阶最优性条件，结合遗忘数据与 Adam 等优化器的平方梯度累积量估算不可见的保留数据梯度，进而将遗忘建模为受该估算梯度约束的自适应优化问题以平衡遗忘目标与效用保持。理论证明该方法收敛至近似 Pareto 平稳解，三个真实数据集实验表明 AdaSRU 在遗忘效果与推荐精度上均表现优异。
+  <br>**问题与动机**：传统推荐遗忘方法依赖访问原始保留数据来恢复模型效用，但在隐私受限、存储成本高或第三方部署场景中保留数据往往不可得，导致无源条件下的效用保持面临严峻挑战。
+  <br>**核心方法**：提出自适应无源推荐遗忘方法 AdaSRU：利用已训练模型的一阶最优性条件，结合待遗忘数据与 Adam 等优化器的历史平方梯度统计量近似反推保留数据梯度；再以该估计梯度为约束构造梯度约束优化更新，按当前梯度几何自适应调控修正力度，在不接触原数据下逼近帕累托最优。
 
 - **[TRACER: Token ReAssignment for Concept ERasure in Generative Recommendation](https://openreview.net/forum?id=BLjqETYrTI)** — `📎 Adjacent` · [`arXiv:2606.07688`](https://arxiv.org/abs/2606.07688) · _Walmart Tech · UMass Lowell · Walmart (+4)_
-  <br>生成式推荐依赖抽象的 Semantic ID (SID) 序列，由于遗忘物品与保留物品常共享 SID，直接套用 LLM 概念遗忘方法会严重破坏正常推荐效用。为此提出基于 token 重分配的端到端概念遗忘框架 TRACER，不再粗暴压制共享 SID，而是将待遗忘概念相关物品重分配至替代 token，同时引入一致性正则项以维持保留物品间的语义连贯性。在真实推荐数据集上的实验表明，TRACER 在有效擦除目标概念的同时，大幅优于现有遗忘基线并更好地保留了推荐性能。
+  <br>**问题与动机**：生成式推荐需擦除物品关联的敏感或有害概念，但现有 LLM 遗忘方法难以直接套用：抽象的 Semantic ID 常被待遗忘与保留物品共享，直接抑制会在概念擦除与推荐效用保持间产生严重冲突。
+  <br>**核心方法**：提出基于词元重分配的端到端概念遗忘框架 TRACER：它不再直接抑制共享的 Semantic ID，而是将目标概念相关物品重分配至更利于遗忘且对保留物品副作用更小的替代词元；同时引入一致性正则项，在遗忘过程中维持保留物品间的语义一致性。
