@@ -2,19 +2,20 @@
 
 🌐 **Language:** English | [中文](./README.zh-CN.md)
 
-[![Papers](https://img.shields.io/badge/Curated_Papers-828-blue.svg)](#conference--track-lists) [![Core-Agent](https://img.shields.io/badge/Core--Agent-204-0EA5E9.svg)](#topic-distribution) [![Abstracts](https://img.shields.io/badge/Official_Abstracts-99.3%25-10B981.svg)](#curation-criteria) [![Updated](https://img.shields.io/badge/Updated-2026--12--19-6366F1.svg)](#)
+[![Papers](https://img.shields.io/badge/Curated_Papers-828-blue.svg)](#conference--track-lists) [![Core-Agent](https://img.shields.io/badge/Core--Agent-176-0EA5E9.svg)](#topic-distribution) [![Abstracts](https://img.shields.io/badge/Official_Abstracts-99.3%25-10B981.svg)](#curation-criteria) [![Updated](https://img.shields.io/badge/Updated-2026--12--20-6366F1.svg)](#)
 
 > A curated, official-abstract-verified paper database for **Agentic Recommender Systems** and directly adjacent frontiers (**Generative / Semantic ID, RL Post-Training, Causal / Debiasing, Lifelong Memory**), spanning **6 premier 2026 conferences**, **ICLR 2027 high-score under-review submissions (`>= 2.60`)**, and **deduplicated arXiv 2026 preprints**.
 
-- 🗓️ **Last updated:** `2026-12-19`
+- 🗓️ **Last updated:** `2026-12-20`
+- 📝 **Digest format:** Every paper page features a clickable topic navigation table + concise **Problem/Motivation + Core Method** Chinese digests (focusing on what problem each paper solves and how, without cluttering with benchmark scores); verbatim English abstracts are preserved in `data/`.
 - 📄 **Total curated coverage:** **828** papers (**99.3%** with official abstracts, strictly deduplicated across tracks)
-- 🏛️ **Track 1 (2026 Official Accepted, 6 Conferences):** **63** `Core-Agent` + **305** `Adjacent-Rec` (audited from **18,369** accepted papers / **851** RecSys papers)
+- 🏛️ **Track 1 (2026 Official Accepted, 6 Conferences):** **50** `Core-Agent` + **318** `Adjacent-Rec` (audited from **18,369** accepted papers / **851** RecSys papers)
 - 🔥 **Track 2 (ICLR 2027 High-Score Active, `rating >= 2.60`):** **6** `Core-Agent` + **35** `Adjacent-Rec` (audited from **42,762** submissions; **Under Review**, kept strictly separate from accepted stats)
-- 🚀 **Track 3 (arXiv 2026 Preprints, `2026.01–12.17`, Deduped):** **135** `Core-Agent` (**65** Top-Group) + **284** `Adjacent-Rec` (**179** Top-Group)
+- 🚀 **Track 3 (arXiv 2026 Preprints, `2026.01–12.17`, Deduped):** **120** `Core-Agent` (**60** Top-Group) + **299** `Adjacent-Rec` (**184** Top-Group)
 
 ## 📚 Conference & Track Lists
 
-👉 **One-Page Combined Overviews:** [🌟 **All Conferences Combined (409 papers)**](./conferences/all-conferences.md) · [🤖 **All Core-Agent Combined (204 papers: 6-Conf + ICLR '27 + arXiv)**](./topics/all-core-agent.md)
+👉 **One-Page Combined Overviews:** [🌟 **All Conferences Combined (409 papers)**](./conferences/all-conferences.md) · [🤖 **All Core-Agent Combined (176 papers: 6-Conf + ICLR '27 + arXiv)**](./topics/all-core-agent.md)
 
 ### Track 1 · 2026 Peer-Reviewed Conferences (Official Accepted)
 
@@ -26,7 +27,7 @@
 | [RecSys 2026](https://recsys.acm.org/recsys26/) | 284 | 271 | **20** | 91 | [View (111)](./conferences/recsys-2026.md) | OpenAlex (`S7407086088`) |
 | [ICLR 2026](https://iclr.cc/virtual/2026/papers.html) | 5,691 | 22 | **1** | 6 | [View (7)](./conferences/iclr-2026.md) | `iclr.cc` + PaperCopilot |
 | [NeurIPS 2026](https://neurips.cc/virtual/2026/papers.html) | 9,273 | 52 | **6** | 18 | [View (24)](./conferences/neurips-2026.md) | `neurips.cc` + PaperCopilot |
-| **Total (6 Conferences)** | **18,369** | **851** | **50** | **318** | [**All Combined (409)**](./conferences/all-conferences.md) · [Core-Agent (63)](./topics/core-agent-conf-2026.md) · [Adjacent (305)](./topics/adjacent-rec-conf-2026.md) | Official Proceedings / Virtual Lists |
+| **Total (6 Conferences)** | **18,369** | **851** | **50** | **318** | [**All Combined (409)**](./conferences/all-conferences.md) · [Core-Agent (50)](./topics/core-agent-conf-2026.md) · [Adjacent (318)](./topics/adjacent-rec-conf-2026.md) | Official Proceedings / Virtual Lists |
 
 ### Track 2 & Track 3 · Frontier Preprints & Under-Review Radar (Strictly Separated)
 
@@ -97,7 +98,7 @@
 
 ## ⭐ Highlighted Empirical Takeaways
 
-- **H2 2026 Breakout**: While `Core-Agent` represents **7.4%** (63 / 851) of 2026 accepted RecSys papers across the 6 conferences, deduplicated `arXiv 2026` preprints already reached **135** (`2.1×`), with **71%** of `T7` (Self-Evolving / Agentic Web / Safety) preprints coming from top academic & industrial labs.
+- **H2 2026 Breakout**: While strictly audited `Core-Agent` represents **5.9%** (50 / 851) of 2026 accepted RecSys papers across the 6 conferences, deduplicated `arXiv 2026` preprints already reached **120** (`2.4×`), with top academic & industrial labs heavily leading `T7` (Self-Evolving / Agentic Web / Safety) and `T1` (Agent Memory).
 - **ICLR 2027 Bar**: Pure prompt-engineered multi-agent papers mostly stall around `2.00–2.33`; all 6 `Core-Agent` submissions crossing `>= 2.60` focus on **verifiable benchmarks & user simulation (`UserArena [3.33]`, `SimPersona [3.00]`, `MosaicRec [2.67]`, `RPCBench [2.67]`)** or **feedback-driven agent memory (`2.67`)**.
 - **Widest Research Whitespace**: **`T5` (Causal × Agentic Rec)** has only 1 accepted paper in 2026 (0 in ICLR '27 `>=2.6`, 1 on arXiv '26), followed by **`T4` (Multi-Turn Agentic RL & Credit Assignment)** (2 in 2026 conferences, 6 on arXiv '26).
 
