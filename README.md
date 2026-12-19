@@ -7,6 +7,7 @@
 > A curated, official-abstract-verified paper database for **Agentic Recommender Systems** and directly adjacent frontiers (**Generative / Semantic ID, RL Post-Training, Causal / Debiasing, Lifelong Memory**), spanning **6 premier 2026 conferences**, **ICLR 2027 high-score under-review submissions (`>= 2.60`)**, and **deduplicated arXiv 2026 preprints**.
 
 - 🗓️ **Last updated:** `2026-12-19`
+- 📝 **Digest format:** Every paper page features a clickable topic navigation table + concise **3–4 sentence Chinese key-takeaway summaries** (problem → method → key findings) distilled from official abstracts; verbatim English abstracts are preserved in `data/`.
 - 📄 **Total curated coverage:** **828** papers (**99.3%** with official abstracts, strictly deduplicated across tracks)
 - 🏛️ **Track 1 (2026 Official Accepted, 6 Conferences):** **63** `Core-Agent` + **305** `Adjacent-Rec` (audited from **18,369** accepted papers / **851** RecSys papers)
 - 🔥 **Track 2 (ICLR 2027 High-Score Active, `rating >= 2.60`):** **6** `Core-Agent` + **35** `Adjacent-Rec` (audited from **42,762** submissions; **Under Review**, kept strictly separate from accepted stats)
